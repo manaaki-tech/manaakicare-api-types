@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F7F3EC">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Manaaki">
+<title>Manaaki Central Mobile - prototype</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Im1hbmFha2ktaHViIiBjeD0iNTAlIiBjeT0iNTAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iMSI+PC9zdG9wPgogICAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iI0U4RURFOCIgc3RvcC1vcGFjaXR5PSIxIj48L3N0b3A+CiAgICAgIDxzdG9wIG9mZnNldD0iODAlIiBzdG9wLWNvbG9yPSIjOUFBQjlBIiBzdG9wLW9wYWNpdHk9IjEiPjwvc3RvcD4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMkMzRTM1IiBzdG9wLW9wYWNpdHk9IjEiPjwvc3RvcD4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxsaW5lIHgxPSI2MCIgeTE9IjMwIiB4Mj0iODUiIHkyPSI0NSIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSI4NSIgeTE9IjQ1IiB4Mj0iODUiIHkyPSI3NSIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSI4NSIgeTE9Ijc1IiB4Mj0iNjAiIHkyPSI5MCIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSI2MCIgeTE9IjkwIiB4Mj0iMzUiIHkyPSI3NSIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSIzNSIgeTE9Ijc1IiB4Mj0iMzUiIHkyPSI0NSIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSIzNSIgeTE9IjQ1IiB4Mj0iNjAiIHkyPSIzMCIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iMzAiIHI9IjgiIGZpbGw9IiM1RjlFQTAiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iNDUiIHI9IjgiIGZpbGw9IiM2QjdGNUEiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iNzUiIHI9IjgiIGZpbGw9IiNCODg2MEIiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iOTAiIHI9IjgiIGZpbGw9IiM1RjlFQTAiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9IjM1IiBjeT0iNzUiIHI9IjgiIGZpbGw9IiNCODg2MEIiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9IjM1IiBjeT0iNDUiIHI9IjgiIGZpbGw9IiM2QjdGNUEiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjEyIiBmaWxsPSJ1cmwoI21hbmFha2ktaHViKSI+PC9jaXJjbGU+Cjwvc3ZnPg==">
+<style>
+/* =====================================================================
+   Manaaki Central — colors & type tokens
+   Ported verbatim from src/index.css (light + dark) plus a small
+   semantic-style layer (h1, p, code, etc.) for use in HTML artifacts.
+   ===================================================================== */
+
+
+
+:root {
+  /* ------------- Type ------------- */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* base type ramp (tracking-tight where bold) */
+  --fs-display: 28px;     /* login wordmark, hero titles */
+  --fs-h1:      24px;     /* page title -- text-2xl font-semibold */
+  --fs-h2:      20px;
+  --fs-h3:      16px;     /* card title */
+  --fs-body:    14px;     /* default body, form labels */
+  --fs-small:   12px;     /* helper / muted */
+  --fs-mono:    12px;     /* IDs, reference numbers */
+
+  --lh-tight:   1.1;
+  --lh-snug:    1.3;
+  --lh-normal:  1.5;
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semibold:600;
+  --fw-bold:    700;
+
+  /* ------------- Radius ------------- */
+  --radius:    0.625rem;          /* 10px */
+  --radius-sm: calc(var(--radius) - 4px);   /* 6 */
+  --radius-md: calc(var(--radius) - 2px);   /* 8 */
+  --radius-lg: var(--radius);               /* 10 */
+  --radius-xl: calc(var(--radius) + 4px);   /* 14 */
+  --radius-3xl: 1.5rem;                     /* 24 -- login card */
+
+  /* ============================================
+     EARTHY PALETTE -- LIGHT MODE
+     ============================================ */
+  --background:           oklch(0.97 0.01 80);
+  --foreground:           oklch(0.30 0.04 55);
+  --card:                 oklch(0.99 0.005 80);
+  --card-foreground:      oklch(0.30 0.04 55);
+  --popover:              oklch(0.99 0.005 80);
+  --popover-foreground:   oklch(0.30 0.04 55);
+
+  --primary:              #2A6F66;               /* pounamu (inanga) */
+  --primary-foreground:   oklch(0.98 0.01 80);
+
+  --secondary:            oklch(0.62 0.10 145);  /* sage */
+  --secondary-foreground: oklch(0.98 0.01 80);
+
+  --muted:                oklch(0.93 0.01 80);
+  --muted-foreground:     oklch(0.50 0.04 55);
+
+  --accent:               oklch(0.58 0.10 195);  /* teal */
+  --accent-foreground:    oklch(0.98 0.01 80);
+
+  --destructive:          oklch(0.577 0.245 27.325);
+  --border:               oklch(0.90 0.02 80);
+  --input:                oklch(0.90 0.02 80);
+  --ring:                 #2A6F66;
+
+  /* Pounamu primary -- the Manaaki Central action color */
+  --pounamu:              #2A6F66;
+  --pounamu-hover:        #235D55;
+  --pounamu-light:        #E5F0EE;
+
+  /* Chart colors */
+  --chart-1: oklch(0.55 0.08 55);   /* brown */
+  --chart-2: oklch(0.62 0.10 145);  /* sage */
+  --chart-3: oklch(0.58 0.10 195);  /* teal */
+  --chart-4: oklch(0.72 0.14 80);   /* gold */
+  --chart-5: oklch(0.65 0.10 30);   /* terracotta */
+
+  /* Sidebar */
+  --sidebar:                       oklch(0.96 0.015 80);
+  --sidebar-foreground:            oklch(0.30 0.04 55);
+  --sidebar-primary:               #2A6F66;
+  --sidebar-primary-foreground:    oklch(0.98 0.01 80);
+  --sidebar-accent:                oklch(0.58 0.10 195);
+  --sidebar-accent-foreground:     oklch(0.98 0.01 80);
+  --sidebar-border:                oklch(0.90 0.02 80);
+  --sidebar-ring:                  #2A6F66;
+
+  /* Brand hex anchors -- used in login gradient + logo */
+  --brand-teal:        #5F9EA0;
+  --brand-teal-dark:   #4A7C7E;
+  --brand-sage:        #6B7F5A;
+  --brand-tan:         #8B7355;
+  --brand-gold:        #D4A843;
+  --brand-gold-dark:   #B8860B;
+  --brand-terracotta:  #A84536;
+  --brand-forest:      #3D5A4F;
+  --brand-cream-input: #FAFCFA;
+  --brand-cream-border:#E0E5E0;
+
+  /* ============================================
+     EXPANDED SCALES -- 50 -> 800
+     ============================================ */
+
+  /* Terracotta (hue 35) */
+  --terracotta-50:  oklch(0.95 0.04 35);
+  --terracotta-100: oklch(0.90 0.08 35);
+  --terracotta-200: oklch(0.82 0.12 35);
+  --terracotta-300: oklch(0.72 0.14 35);
+  --terracotta-400: oklch(0.62 0.15 35);
+  --terracotta-500: oklch(0.55 0.16 35);
+  --terracotta-600: oklch(0.48 0.16 35);
+  --terracotta-700: oklch(0.40 0.14 35);
+  --terracotta-800: oklch(0.35 0.12 35);
+
+  /* Amber (hue 75) */
+  --amber-50:  oklch(0.96 0.04 75);
+  --amber-100: oklch(0.92 0.08 75);
+  --amber-200: oklch(0.85 0.12 75);
+  --amber-300: oklch(0.78 0.12 75);
+  --amber-400: oklch(0.75 0.13 75);
+  --amber-500: oklch(0.72 0.14 75);
+  --amber-600: oklch(0.62 0.14 75);
+  --amber-700: oklch(0.50 0.12 75);
+  --amber-800: oklch(0.38 0.10 75);
+
+  /* Stone (hue 70) -- neutral */
+  --stone-50:  oklch(0.96 0.01 70);
+  --stone-100: oklch(0.93 0.015 70);
+  --stone-200: oklch(0.88 0.02 70);
+  --stone-300: oklch(0.78 0.02 70);
+  --stone-400: oklch(0.68 0.03 70);
+  --stone-500: oklch(0.60 0.03 70);
+  --stone-600: oklch(0.50 0.03 70);
+  --stone-700: oklch(0.45 0.03 70);
+  --stone-800: oklch(0.35 0.03 70);
+
+  /* Sage (hue 145) */
+  --sage-50:  oklch(0.96 0.03 145);
+  --sage-100: oklch(0.92 0.05 145);
+  --sage-200: oklch(0.85 0.08 145);
+  --sage-500: oklch(0.58 0.10 145);
+  --sage-600: oklch(0.50 0.10 145);
+  --sage-700: oklch(0.42 0.08 145);
+  --sage-800: oklch(0.35 0.08 145);
+
+  /* Teal (hue 195) */
+  --teal-50:  oklch(0.96 0.03 195);
+  --teal-100: oklch(0.92 0.05 195);
+  --teal-200: oklch(0.85 0.08 195);
+  --teal-300: oklch(0.75 0.09 195);
+  --teal-500: oklch(0.55 0.10 195);
+  --teal-600: oklch(0.48 0.10 195);
+  --teal-700: oklch(0.40 0.08 195);
+  --teal-800: oklch(0.32 0.08 195);
+
+  /* Olive (hue 115) */
+  --olive-50:  oklch(0.96 0.03 115);
+  --olive-100: oklch(0.92 0.06 115);
+  --olive-200: oklch(0.85 0.08 115);
+  --olive-300: oklch(0.75 0.09 115);
+  --olive-500: oklch(0.55 0.10 115);
+  --olive-600: oklch(0.48 0.10 115);
+  --olive-700: oklch(0.40 0.08 115);
+  --olive-800: oklch(0.32 0.08 115);
+
+  /* Brown (hue 55) -- primary scale */
+  --brown-50:  oklch(0.96 0.02 55);
+  --brown-100: oklch(0.92 0.04 55);
+  --brown-200: oklch(0.85 0.06 55);
+  --brown-300: oklch(0.78 0.06 55);
+  --brown-500: oklch(0.55 0.08 55);
+  --brown-600: oklch(0.48 0.08 55);
+  --brown-700: oklch(0.40 0.08 55);
+  --brown-800: oklch(0.32 0.06 55);
+
+  /* ------------- Elevation ------------- */
+  --tile-shadow:        0 1px 3px oklch(0 0 0 / 0.06), 0 4px 12px oklch(0 0 0 / 0.04);
+  --tile-shadow-hover:  0 4px 12px oklch(0 0 0 / 0.08), 0 8px 24px oklch(0 0 0 / 0.04);
+  --tile-shadow-2xl:    0 25px 50px -12px oklch(0 0 0 / 0.25);
+
+  /* ------------- Spacing ------------- */
+  --card-px:        1.5rem;
+  --page-padding:   1rem;
+  --panel-padding:  1.5rem;
+}
+
+@media (min-width: 640px) {
+  :root { --page-padding: 1.5rem; }
+}
+
+.dark {
+  --background:           oklch(0.20 0.03 55);
+  --foreground:           oklch(0.92 0.02 80);
+  --card:                 oklch(0.25 0.035 55);
+  --card-foreground:      oklch(0.92 0.02 80);
+  --popover:              oklch(0.25 0.035 55);
+  --popover-foreground:   oklch(0.92 0.02 80);
+
+  --primary:              #4FB3A8;
+  --primary-foreground:   oklch(0.20 0.03 55);
+  --secondary:            oklch(0.52 0.08 145);
+  --secondary-foreground: oklch(0.92 0.02 80);
+  --muted:                oklch(0.30 0.03 55);
+  --muted-foreground:     oklch(0.70 0.03 80);
+  --accent:               oklch(0.50 0.08 195);
+  --accent-foreground:    oklch(0.92 0.02 80);
+  --destructive:          oklch(0.704 0.191 22.216);
+  --border:               oklch(1 0 0 / 12%);
+  --input:                oklch(1 0 0 / 15%);
+  --ring:                 #4FB3A8;
+
+  --sidebar:                    oklch(0.22 0.03 55);
+  --sidebar-foreground:         oklch(0.92 0.02 80);
+  --sidebar-primary:            #4FB3A8;
+  --sidebar-primary-foreground: oklch(0.20 0.03 55);
+  --sidebar-accent:             oklch(0.50 0.08 195);
+  --sidebar-accent-foreground:  oklch(0.92 0.02 80);
+  --sidebar-border:             oklch(1 0 0 / 12%);
+  --sidebar-ring:               #4FB3A8;
+
+  --tile-shadow:       0 1px 3px oklch(0 0 0 / 0.2), 0 1px 2px oklch(0 0 0 / 0.15);
+  --tile-shadow-hover: 0 4px 12px oklch(0 0 0 / 0.3), 0 2px 4px oklch(0 0 0 / 0.2);
+}
+
+/* =====================================================================
+   Semantic baseline -- so an HTML artifact gets the look without
+   needing every page to wire up tailwind classes.
+   ===================================================================== */
+
+html, body {
+  font-family: var(--font-sans);
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 { color: var(--foreground); margin: 0; }
+
+h1 { font-size: var(--fs-h1); font-weight: var(--fw-semibold); letter-spacing: -0.01em; line-height: var(--lh-tight); }
+h2 { font-size: var(--fs-h2); font-weight: var(--fw-semibold); letter-spacing: -0.01em; line-height: var(--lh-snug); }
+h3 { font-size: var(--fs-h3); font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
+
+p  { font-size: var(--fs-body); line-height: var(--lh-normal); margin: 0; }
+
+small, .small { font-size: var(--fs-small); color: var(--muted-foreground); }
+
+code, kbd, samp, pre, .mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+}
+
+/* whakatauk\u012B treatment */
+.whakatauki {
+  font-style: italic;
+  color: var(--muted-foreground);
+  font-size: var(--fs-body);
+}
+.whakatauki + .whakatauki-translation {
+  font-size: var(--fs-small);
+  color: oklch(from var(--muted-foreground) l c h / 0.7);
+  margin-top: 2px;
+}
+
+::placeholder {
+  color: oklch(from var(--muted-foreground) l c h / 0.45);
+  font-style: italic;
+}
+
+/* mc-kit.css -- styling for the Manaaki Central UI kit */
+
+* { box-sizing: border-box; }
+
+/* ---- Reusable primitives ---- */
+.mc-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 36px; padding: 0 16px;
+  border-radius: 8px; border: 1px solid transparent;
+  font: 500 14px/1 var(--font-sans);
+  cursor: pointer; transition: all 150ms ease;
+  white-space: nowrap;
+}
+.mc-btn svg { width: 16px; height: 16px; }
+.mc-btn:active { transform: scale(0.98); }
+.mc-btn--default { background: var(--primary); color: var(--primary-foreground); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.mc-btn--default:hover { background: oklch(from var(--primary) calc(l - 0.04) c h); box-shadow: 0 4px 8px rgba(0,0,0,.08); }
+.mc-btn--secondary { background: var(--secondary); color: var(--secondary-foreground); }
+.mc-btn--outline { background: var(--background); border-color: var(--border); color: var(--foreground); box-shadow: 0 1px 1px rgba(0,0,0,.04); }
+.mc-btn--outline:hover { background: var(--accent); color: var(--accent-foreground); border-color: transparent; }
+.mc-btn--ghost { background: transparent; color: var(--foreground); }
+.mc-btn--ghost:hover { background: var(--accent); color: var(--accent-foreground); }
+.mc-btn--destructive { background: var(--destructive); color: #fff; }
+.mc-btn--sm { height: 32px; padding: 0 12px; font-size: 13px; }
+.mc-btn--lg { height: 40px; padding: 0 20px; }
+
+.mc-input {
+  height: 36px; width: 100%; padding: 0 12px;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: transparent; color: var(--foreground);
+  font: 400 14px/1.4 var(--font-sans); outline: none;
+  transition: all 150ms;
+}
+.mc-input:focus { border-color: var(--ring); box-shadow: 0 0 0 3px oklch(from var(--primary) l c h / 0.2); }
+
+.mc-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 6px;
+  font: 500 12px/1.4 var(--font-sans); border: 1px solid transparent; white-space: nowrap;
+}
+.mc-badge--stone { background: var(--stone-100); color: var(--stone-700); border-color: var(--stone-200); }
+.mc-badge--amber { background: var(--amber-50); color: var(--amber-700); border-color: var(--amber-200); }
+.mc-badge--sage { background: var(--sage-50); color: var(--sage-700); border-color: var(--sage-200); }
+.mc-badge--teal { background: var(--teal-50); color: var(--teal-700); border-color: var(--teal-200); }
+.mc-badge--terracotta { background: var(--terracotta-50); color: var(--terracotta-700); border-color: var(--terracotta-100); }
+.mc-badge--orange { background: oklch(0.95 0.06 50); color: oklch(0.45 0.16 45); border-color: oklch(0.85 0.10 50); }
+.mc-badge--brown { background: var(--brown-100); color: var(--brown-700); border-color: var(--brown-200); }
+
+.mc-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 24px; box-shadow: var(--tile-shadow);
+  display: flex; flex-direction: column; gap: 24px;
+}
+.mc-card--compact { padding: 16px; gap: 8px; }
+.mc-card--flush { padding: 0; }
+.mc-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.mc-card__body { padding: 0; }
+
+.mc-avatar {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; font-weight: 500;
+}
+.mc-avatar--primary { background: oklch(from var(--primary) l c h / 0.12); color: var(--primary); }
+
+.mc-h1 { font: 600 24px/1.1 var(--font-sans); letter-spacing: -0.01em; color: var(--foreground); margin: 0; }
+.mc-h3 { font: 600 16px/1.2 var(--font-sans); color: var(--foreground); margin: 0; }
+.mc-sub { font: 400 13px/1.5 var(--font-sans); color: var(--muted-foreground); margin: 4px 0 0; }
+.mc-mono { font-family: var(--font-mono); font-size: 12px; }
+.mc-muted { color: var(--muted-foreground); }
+.mc-link { color: var(--primary); text-decoration: none; }
+.mc-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---- Login ---- */
+.mc-login-bg {
+  position: relative; width: 100%; height: 100%;
+  background: linear-gradient(135deg, #5F9EA0 0%, #4A7C7E 25%, #6B7F5A 50%, #8B7355 75%, #B8860B 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.mc-login-tex {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,.03) 35px, rgba(255,255,255,.03) 70px),
+    repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(0,0,0,.03) 35px, rgba(0,0,0,.03) 70px);
+}
+.mc-login-card {
+  position: relative; z-index: 1; width: 440px; max-width: 90%;
+  border-radius: 24px; background: rgba(255,255,255,.95); backdrop-filter: blur(8px);
+  padding: 56px 48px; box-shadow: 0 25px 50px -12px rgba(0,0,0,.25);
+}
+.mc-login-lockup { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px; }
+.mc-login-name { font: 600 28px/1 var(--font-sans); letter-spacing: -0.01em; color: #3D5A4F; }
+.mc-login-tagline { text-align: center; font-size: 14px; color: #6B7F5A; margin: 0 0 36px; }
+.mc-login-form { display: flex; flex-direction: column; max-width: 320px; margin: 0 auto; }
+.mc-login-label { font: 500 13px var(--font-sans); color: #3D5A4F; margin-bottom: 8px; }
+.mc-login-input {
+  height: 48px; padding: 0 16px; font: 400 15px var(--font-sans);
+  background: #FAFCFA; border: 1px solid #E0E5E0; border-radius: 12px;
+  color: #2C3E35; outline: none; transition: all 150ms;
+}
+.mc-login-input:focus { border-color: #5F9EA0; background: #fff; box-shadow: 0 0 0 4px rgba(95,158,160,.1); }
+.mc-login-submit {
+  margin-top: 28px; height: 48px; border: 0; border-radius: 12px;
+  background: linear-gradient(135deg, #D4A843 0%, #B8860B 100%);
+  color: #fff; font: 600 15px var(--font-sans); cursor: pointer;
+  box-shadow: 0 4px 12px rgba(184,134,11,.3); transition: transform 150ms;
+}
+.mc-login-submit:hover { transform: translateY(-1px); }
+.mc-login-forgot { text-align: center; margin-top: 22px; color: #5F9EA0; font-size: 13px; opacity: .65; cursor: not-allowed; }
+
+/* ---- Shell ---- */
+.mc-shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+.mc-shell__main { display: flex; flex-direction: column; min-width: 0; }
+.mc-content { flex: 1; min-width: 0; }
+
+/* Sidebar */
+.mc-sidebar {
+  background: var(--sidebar); color: var(--sidebar-foreground);
+  border-right: 1px solid var(--sidebar-border);
+  display: flex; flex-direction: column; padding: 8px;
+}
+.mc-sidebar__brand { display: flex; align-items: center; gap: 8px; padding: 8px 8px 14px; }
+.mc-sidebar__brand-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--primary); color: var(--primary-foreground);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px;
+}
+.mc-sidebar__brand-name { font: 600 14px var(--font-sans); letter-spacing: -0.01em; }
+.mc-sidebar__nav { display: flex; flex-direction: column; gap: 2px; padding: 4px 0; }
+.mc-sidebar__sep { height: 1px; background: var(--sidebar-border); margin: 8px 0; }
+.mc-sidebar__item {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 8px 10px; border: 0; background: transparent;
+  border-radius: 8px; color: inherit; cursor: pointer;
+  font: 500 14px var(--font-sans); text-align: left; transition: all 150ms;
+}
+.mc-sidebar__item svg { width: 16px; height: 16px; flex-shrink: 0; }
+.mc-sidebar__item:hover { background: oklch(from var(--accent) l c h / 0.10); color: var(--accent); }
+.mc-sidebar__item.is-active { background: var(--sidebar-primary); color: var(--sidebar-primary-foreground); }
+.mc-sidebar__item.is-active:hover { background: var(--sidebar-primary); color: var(--sidebar-primary-foreground); }
+.mc-sidebar__footer { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--sidebar-border); }
+.mc-sidebar__user { display: flex; align-items: center; gap: 10px; padding: 8px 10px; }
+.mc-sidebar__user-meta { min-width: 0; flex: 1; }
+.mc-sidebar__user-name { font: 500 13px var(--font-sans); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mc-sidebar__user-role { font-size: 11px; color: oklch(from var(--sidebar-foreground) l c h / 0.6); line-height: 1.2; }
+
+/* Header */
+.mc-header {
+  position: sticky; top: 0; z-index: 40;
+  height: 56px; padding: 0 16px;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid var(--border);
+  background: oklch(from var(--background) l c h / 0.95);
+  backdrop-filter: blur(8px);
+}
+.mc-header__sep { width: 1px; height: 16px; background: var(--border); margin: 0 4px; }
+.mc-header__breadcrumb { flex: 1; }
+
+/* Page */
+.mc-page { padding: 24px; display: flex; flex-direction: column; gap: 24px; }
+.mc-page__head--row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.mc-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.mc-metric__label { font-size: 11px; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+.mc-metric__value { font: 600 28px/1 var(--font-sans); letter-spacing: -0.02em; margin-top: 6px; color: var(--brand-forest); }
+.mc-metric__value--brown { color: var(--brown-700); }
+.mc-metric__value--amber { color: var(--amber-700); }
+.mc-metric__value--teal { color: var(--teal-700); }
+.mc-metric__value--terracotta { color: var(--terracotta-700); }
+
+/* Toolbar / search */
+.mc-toolbar { display: flex; align-items: center; gap: 8px; }
+.mc-search { position: relative; max-width: 320px; width: 100%; }
+.mc-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--muted-foreground); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mc-search input {
+  height: 36px; padding: 0 12px 0 36px; width: 100%;
+  border: 1px solid var(--border); border-radius: 8px; background: transparent;
+  font: 400 14px var(--font-sans); color: var(--foreground); outline: none;
+}
+.mc-search input:focus { border-color: var(--ring); box-shadow: 0 0 0 3px oklch(from var(--primary) l c h / 0.15); }
+
+/* Tabs */
+.mc-tabs {
+  display: inline-flex; gap: 2px; padding: 3px;
+  background: var(--muted); border-radius: 10px; align-self: flex-start;
+}
+.mc-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border: 0; background: transparent;
+  border-radius: 7px; font: 500 13px var(--font-sans); color: var(--muted-foreground);
+  cursor: pointer;
+}
+.mc-tab.is-active { background: var(--background); color: var(--foreground); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.mc-tab__count { display: inline-flex; min-width: 20px; height: 18px; padding: 0 6px; background: var(--secondary); color: var(--secondary-foreground); border-radius: 6px; font-size: 11px; align-items: center; justify-content: center; }
+
+/* Tables */
+.mc-table { width: 100%; border-collapse: collapse; }
+.mc-table th { text-align: left; padding: 10px 16px; font: 500 12px var(--font-sans); color: var(--muted-foreground); border-bottom: 1px solid var(--border); }
+.mc-table td { padding: 12px 16px; font: 400 14px var(--font-sans); border-bottom: 1px solid var(--border); }
+.mc-table tr:last-child td { border-bottom: 0; }
+.mc-table--full tr:hover td { background: oklch(from var(--accent) l c h / 0.05); }
+.mc-table-foot { padding: 10px 16px; border-top: 1px solid var(--border); font-size: 12px; }
+.mc-empty { text-align: center; padding: 32px 16px !important; color: var(--muted-foreground); }
+
+.mc-row-actions { display: flex; gap: 4px; }
+.mc-icon-btn {
+  width: 32px; height: 32px; border: 0; background: transparent;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px; color: var(--muted-foreground); cursor: pointer;
+}
+.mc-icon-btn:hover { background: var(--muted); color: var(--foreground); }
+.mc-icon-btn svg { width: 16px; height: 16px; }
+
+a{color:#2A6F66;text-decoration:none}a:hover{color:#235D55}
+input::placeholder,textarea::placeholder{font-style:italic;color:oklch(0.50 0.04 55)}
+input::placeholder{font-style:italic;color:oklch(0.50 0.04 55)}
+input::placeholder{font-style:italic}
+input:focus,textarea:focus{outline:none;border-color:#2A6F66;box-shadow:0 0 0 3px rgba(42,111,102,.2)}
+html,body{margin:0;height:100%;background:#E9E4DA;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:40px}
+#device{width:390px;height:844px;border-radius:40px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 10px #2C2620;transform-origin:center;flex-shrink:0;background:#fff}
+#menu{display:flex;flex-direction:column;gap:6px;width:220px}
+#menu h2{margin:0 0 6px;font:600 13px Inter,sans-serif;color:#3D5A4F;letter-spacing:.04em;text-transform:uppercase}
+#menu p{margin:0 0 10px;font:400 12px/1.5 Inter,sans-serif;color:#6B5E50}
+#menu button{text-align:left;padding:9px 12px;border:1px solid #DDD5C8;border-radius:8px;background:#FBF9F5;color:#3D3428;font:500 13px Inter,sans-serif;cursor:pointer}
+#menu button.on{background:#2A6F66;border-color:#2A6F66;color:#fff}
+#screen{width:100%;height:100%}
+@media (max-width:820px){#menu{display:none}#stage{gap:0}#device{width:100vw;height:100vh;height:100dvh;border-radius:0;box-shadow:none;transform:none!important;margin:0!important}#screen>div{width:100%!important;height:100%!important;padding-top:max(env(safe-area-inset-top),0px)}body{background:#F7F3EC}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="menu"><h2>Manaaki Central</h2><p>Mobile prototype - sample data only. Tap through the phone, or jump to a screen.</p><button type="button" data-go="SignIn">1. Sign in</button><button type="button" data-go="TwoFactor">2. Two-step code</button><button type="button" data-go="SetupUnlock">3. Face ID setup</button><button type="button" data-go="Main">4. Home - case worker</button><button type="button" data-go="Caseload">5. My clients</button><button type="button" data-go="Client">6. Client and journey</button><button type="button" data-go="LogActivity">7. Log activity</button><button type="button" data-go="LeadHome">8. Home - team lead</button><button type="button" data-go="Lock">9. Lock screen</button></div>
+  <div id="device"><div id="screen"></div></div>
+</div>
+<script>
+const SCREENS = {"SignIn": {"html": "<div class=\"mc-login-bg\" style=\"width: 390px; height: 844px; box-sizing: border-box; font-family: Inter, system-ui, sans-serif; padding: 20px\">\n  <div class=\"mc-login-tex\"></div>\n  <div style=\"position: relative; z-index: 1; width: 100%; box-sizing: border-box; border-radius: 24px; background: rgba(255,255,255,.95); padding: 36px 24px 28px; box-shadow: 0 25px 50px -12px rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 16px\">\n    <div style=\"display: flex; flex-direction: column; align-items: center; gap: 8px\">\n      <img src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Im1hbmFha2ktaHViIiBjeD0iNTAlIiBjeT0iNTAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iMSI+PC9zdG9wPgogICAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iI0U4RURFOCIgc3RvcC1vcGFjaXR5PSIxIj48L3N0b3A+CiAgICAgIDxzdG9wIG9mZnNldD0iODAlIiBzdG9wLWNvbG9yPSIjOUFBQjlBIiBzdG9wLW9wYWNpdHk9IjEiPjwvc3RvcD4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMkMzRTM1IiBzdG9wLW9wYWNpdHk9IjEiPjwvc3RvcD4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxsaW5lIHgxPSI2MCIgeTE9IjMwIiB4Mj0iODUiIHkyPSI0NSIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSI4NSIgeTE9IjQ1IiB4Mj0iODUiIHkyPSI3NSIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSI4NSIgeTE9Ijc1IiB4Mj0iNjAiIHkyPSI5MCIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSI2MCIgeTE9IjkwIiB4Mj0iMzUiIHkyPSI3NSIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSIzNSIgeTE9Ijc1IiB4Mj0iMzUiIHkyPSI0NSIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSIzNSIgeTE9IjQ1IiB4Mj0iNjAiIHkyPSIzMCIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iMzAiIHI9IjgiIGZpbGw9IiM1RjlFQTAiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iNDUiIHI9IjgiIGZpbGw9IiM2QjdGNUEiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iNzUiIHI9IjgiIGZpbGw9IiNCODg2MEIiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iOTAiIHI9IjgiIGZpbGw9IiM1RjlFQTAiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9IjM1IiBjeT0iNzUiIHI9IjgiIGZpbGw9IiNCODg2MEIiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9IjM1IiBjeT0iNDUiIHI9IjgiIGZpbGw9IiM2QjdGNUEiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjEyIiBmaWxsPSJ1cmwoI21hbmFha2ktaHViKSI+PC9jaXJjbGU+Cjwvc3ZnPg==\" alt=\"\" style=\"width: 52px; height: 52px\">\n      <div style=\"font-size: 24px; font-weight: 600; letter-spacing: -0.01em; color: #3D5A4F\">Manaaki Central</div>\n      <div style=\"font-size: 14px; color: #5A6B4B\">Nau mai, haere mai - Welcome</div>\n    </div>\n\n    <a href=\"TwoFactor.dc.html\" style=\"display: flex; align-items: center; justify-content: center; gap: 10px; height: 48px; border-radius: 12px; background: #2A6F66; color: #fff; font-size: 15px; font-weight: 600; margin-top: 8px\">\n      <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"2\"/><path d=\"M9 22v-4h6v4\"/><path d=\"M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01\"/></svg>\n      Sign in with your work account</a>\n\n    <div style=\"display: flex; align-items: center; gap: 10px; font-size: 12px; color: #6B7F5A\">\n      <span style=\"flex-grow: 1; height: 1px; background: #E0E5E0\"></span>or<span style=\"flex-grow: 1; height: 1px; background: #E0E5E0\"></span>\n    </div>\n\n    <div style=\"display: flex; flex-direction: column; gap: 6px\">\n      <label for=\"e\" class=\"mc-login-label\" style=\"margin: 0\">Email</label>\n      <input id=\"e\" type=\"email\" class=\"mc-login-input\" value=\"mia.thompson@example.org.au\" autocomplete=\"username\">\n    </div>\n    <div style=\"display: flex; flex-direction: column; gap: 6px\">\n      <label for=\"p\" class=\"mc-login-label\" style=\"margin: 0\">Password</label>\n      <input id=\"p\" type=\"password\" class=\"mc-login-input\" value=\"prototype\" autocomplete=\"current-password\">\n    </div>\n    <a href=\"TwoFactor.dc.html\" style=\"display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 12px; background: linear-gradient(135deg, #D4A843 0%, #B8860B 100%); color: #fff; font-size: 15px; font-weight: 600; box-shadow: 0 4px 12px rgba(184,134,11,.3)\">Continue</a>\n\n    <div style=\"display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: #5A6B4B; margin-top: 4px\">\n      <svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>\n      Protected by two-step verification\n    </div>\n  </div>\n</div>", "js": "class Component extends DCLogic {\n  renderVals() { return {}; }\n}"}, "TwoFactor": {"html": "<div style=\"width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: oklch(0.97 0.01 80); color: oklch(0.30 0.04 55); font-family: Inter, system-ui, sans-serif; padding: 16px 24px 28px\">\n  <a href=\"SignIn.dc.html\" style=\"display: inline-flex; align-items: center; gap: 6px; height: 44px; font-size: 14px; font-weight: 500; color: oklch(0.50 0.04 55)\">\n    <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"/></svg>Back</a>\n\n  <div style=\"display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; margin-top: 16px\">\n    <div style=\"width: 56px; height: 56px; border-radius: 28px; background: #E5F0EE; color: #2A6F66; display: flex; align-items: center; justify-content: center\">\n      <svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"m9 12 2 2 4-4\"/></svg>\n    </div>\n    <h1 style=\"margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em\">Check it's you</h1>\n    <p style=\"margin: 0; font-size: 14px; line-height: 1.5; color: oklch(0.50 0.04 55)\">Enter the 6-digit code from your authenticator app.</p>\n  </div>\n\n  <div aria-label=\"Code\" style=\"display: flex; justify-content: center; gap: 8px; margin-top: 24px\">\n    <sc-for list=\"{{boxes}}\" as=\"b\" hint-placeholder-count=\"6\">\n      <div style=\"{{b.style}}\">{{b.d}}</div>\n    </sc-for>\n  </div>\n\n  <label style=\"display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; font-size: 13px; color: oklch(0.45 0.03 70)\">\n    <input type=\"checkbox\" checked=\"{{true}}\" style=\"width: 18px; height: 18px; accent-color: #2A6F66\">Trust this phone for 12 hours\n  </label>\n\n  <div style=\"flex-grow: 1\"></div>\n\n  <div style=\"display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px\">\n    <sc-for list=\"{{keys}}\" as=\"k\" hint-placeholder-count=\"12\">\n      <button type=\"button\" onClick=\"{{k.press}}\" aria-label=\"{{k.aria}}\" style=\"height: 52px; border: 0; border-radius: 10px; background: {{k.bg}}; color: oklch(0.30 0.04 55); font: 500 22px Inter, sans-serif; cursor: pointer\">{{k.label}}</button>\n    </sc-for>\n  </div>\n\n  <sc-if value=\"{{ready}}\" hint-placeholder-val=\"{{false}}\">\n    <a href=\"SetupUnlock.dc.html\" style=\"display: flex; align-items: center; justify-content: center; height: 48px; margin-top: 14px; border-radius: 8px; background: #2A6F66; color: #fff; font-size: 15px; font-weight: 600\">Verify</a>\n  </sc-if>\n  <sc-if value=\"{{notReady}}\" hint-placeholder-val=\"{{true}}\">\n    <div style=\"display: flex; align-items: center; justify-content: center; height: 48px; margin-top: 14px; border-radius: 8px; background: oklch(0.93 0.01 80); color: oklch(0.50 0.04 55); font-size: 15px; font-weight: 600\">Verify</div>\n  </sc-if>\n  <a href=\"TwoFactor.dc.html\" style=\"display: flex; align-items: center; justify-content: center; height: 44px; font-size: 13px; font-weight: 500\">Use another method</a>\n</div>", "js": "class Component extends DCLogic {\n  constructor(p) { super(p); this.state = { code: '48' }; }\n  renderVals() {\n    const code = this.state.code;\n    const boxes = [0, 1, 2, 3, 4, 5].map((i) => {\n      const active = i === code.length;\n      return {\n        d: code[i] || '',\n        style: 'width: 44px; height: 54px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font: 600 22px Inter, sans-serif; background: oklch(0.99 0.005 80); border: ' + (active ? '2px solid #2A6F66' : '1px solid oklch(0.90 0.02 80)'),\n      };\n    });\n    const add = (d) => () => { if (code.length < 6) this.setState({ code: code + d }); };\n    const del = () => this.setState({ code: code.slice(0, -1) });\n    const labels = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'Del'];\n    const keys = labels.map((l) => ({\n      label: l === 'Del' ? '\u232b' : l,\n      aria: l === 'Del' ? 'Delete' : (l || 'blank'),\n      bg: l === '' ? 'transparent' : 'oklch(0.99 0.005 80)',\n      press: l === 'Del' ? del : (l === '' ? () => {} : add(l)),\n    }));\n    return { boxes, keys, ready: code.length === 6, notReady: code.length < 6 };\n  }\n}"}, "SetupUnlock": {"html": "<div style=\"width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: oklch(0.97 0.01 80); color: oklch(0.30 0.04 55); font-family: Inter, system-ui, sans-serif; padding: 60px 24px 28px\">\n  <div style=\"display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center\">\n    <div style=\"width: 88px; height: 88px; border-radius: 24px; background: #E5F0EE; color: #2A6F66; display: flex; align-items: center; justify-content: center\">\n      <svg viewBox=\"0 0 24 24\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/><path d=\"M9 9h.01\"/><path d=\"M15 9h.01\"/></svg>\n    </div>\n    <h1 style=\"margin: 4px 0 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em\">Unlock faster, stay safe</h1>\n    <p style=\"margin: 0; font-size: 14px; line-height: 1.5; color: oklch(0.50 0.04 55)\">Use Face ID to open Manaaki Central on this phone. Your clients' information stays locked when you are not using it.</p>\n  </div>\n\n  <ol style=\"list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px\">\n    <li style=\"display: flex; gap: 12px; align-items: flex-start; padding: 14px; background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px\">\n      <span style=\"width: 24px; height: 24px; flex-shrink: 0; border-radius: 12px; background: #E5F0EE; color: #235D55; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center\">1</span>\n      <span style=\"font-size: 14px; line-height: 1.45\">Locks after <strong style=\"font-weight: 600\">5 minutes</strong> without use</span>\n    </li>\n    <li style=\"display: flex; gap: 12px; align-items: flex-start; padding: 14px; background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px\">\n      <span style=\"width: 24px; height: 24px; flex-shrink: 0; border-radius: 12px; background: #E5F0EE; color: #235D55; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center\">2</span>\n      <span style=\"font-size: 14px; line-height: 1.45\">Face ID again before opening safety alerts or exporting records</span>\n    </li>\n    <li style=\"display: flex; gap: 12px; align-items: flex-start; padding: 14px; background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px\">\n      <span style=\"width: 24px; height: 24px; flex-shrink: 0; border-radius: 12px; background: #E5F0EE; color: #235D55; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center\">3</span>\n      <span style=\"font-size: 14px; line-height: 1.45\">Full sign-in with your code every <strong style=\"font-weight: 600\">12 hours</strong></span>\n    </li>\n  </ol>\n\n  <div style=\"flex-grow: 1\"></div>\n  <a href=\"Main.dc.html\" style=\"display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 8px; background: #2A6F66; color: #fff; font-size: 15px; font-weight: 600\">Turn on Face ID</a>\n  <a href=\"Main.dc.html\" style=\"display: flex; align-items: center; justify-content: center; height: 48px; margin-top: 8px; border-radius: 8px; border: 1px solid oklch(0.90 0.02 80); color: oklch(0.30 0.04 55); font-size: 15px; font-weight: 600\">Use a 6-digit PIN instead</a>\n</div>", "js": "class Component extends DCLogic {\n  renderVals() { return {}; }\n}"}, "Main": {"html": "<div style=\"width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: oklch(0.97 0.01 80); color: oklch(0.30 0.04 55); font-family: Inter, system-ui, sans-serif; overflow: hidden\">\n  <header style=\"padding: 20px 20px 12px; display: flex; flex-direction: column; gap: 14px\">\n    <div style=\"display: flex; align-items: center; gap: 10px\">\n      <img src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Im1hbmFha2ktaHViIiBjeD0iNTAlIiBjeT0iNTAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iMSI+PC9zdG9wPgogICAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iI0U4RURFOCIgc3RvcC1vcGFjaXR5PSIxIj48L3N0b3A+CiAgICAgIDxzdG9wIG9mZnNldD0iODAlIiBzdG9wLWNvbG9yPSIjOUFBQjlBIiBzdG9wLW9wYWNpdHk9IjEiPjwvc3RvcD4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMkMzRTM1IiBzdG9wLW9wYWNpdHk9IjEiPjwvc3RvcD4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxsaW5lIHgxPSI2MCIgeTE9IjMwIiB4Mj0iODUiIHkyPSI0NSIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSI4NSIgeTE9IjQ1IiB4Mj0iODUiIHkyPSI3NSIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSI4NSIgeTE9Ijc1IiB4Mj0iNjAiIHkyPSI5MCIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSI2MCIgeTE9IjkwIiB4Mj0iMzUiIHkyPSI3NSIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSIzNSIgeTE9Ijc1IiB4Mj0iMzUiIHkyPSI0NSIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSIzNSIgeTE9IjQ1IiB4Mj0iNjAiIHkyPSIzMCIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iMzAiIHI9IjgiIGZpbGw9IiM1RjlFQTAiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iNDUiIHI9IjgiIGZpbGw9IiM2QjdGNUEiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iNzUiIHI9IjgiIGZpbGw9IiNCODg2MEIiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iOTAiIHI9IjgiIGZpbGw9IiM1RjlFQTAiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9IjM1IiBjeT0iNzUiIHI9IjgiIGZpbGw9IiNCODg2MEIiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9IjM1IiBjeT0iNDUiIHI9IjgiIGZpbGw9IiM2QjdGNUEiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjEyIiBmaWxsPSJ1cmwoI21hbmFha2ktaHViKSI+PC9jaXJjbGU+Cjwvc3ZnPg==\" alt=\"Manaaki Central\" style=\"width: 32px; height: 32px\">\n      <div style=\"flex-grow: 1; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: #3D5A4F\">Manaaki Central</div>\n      <a href=\"Lock.dc.html\" aria-label=\"Lock app\" style=\"display: flex; padding: 4px; margin: -4px\"><span class=\"mc-avatar mc-avatar--primary\" style=\"width: 36px; height: 36px; font-size: 13px; font-weight: 600\">MT</span></a>\n    </div>\n    <nav aria-label=\"Switch view\" style=\"display: flex; padding: 4px; border-radius: 10px; background: oklch(0.93 0.01 80); gap: 4px\">\n      <a href=\"Main.dc.html\" style=\"flex: 1; text-align: center; padding: 8px 0; border-radius: 8px; background: oklch(0.99 0.005 80); color: oklch(0.30 0.04 55); font-size: 13px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.06)\">Case worker</a>\n      <a href=\"LeadHome.dc.html\" style=\"flex: 1; text-align: center; padding: 8px 0; border-radius: 8px; color: oklch(0.50 0.04 55); font-size: 13px; font-weight: 500\">Team lead</a>\n    </nav>\n    <div>\n      <div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">Friday 5 December</div>\n      <h1 style=\"margin: 2px 0 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em\">Morning, Mia</h1>\n    </div>\n  </header>\n\n  <main style=\"flex-grow: 1; overflow-y: auto; padding: 4px 20px 20px; display: flex; flex-direction: column; gap: 16px\">\n    <div style=\"display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px\">\n      <div style=\"background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px; padding: 12px\">\n        <div style=\"font-size: 22px; font-weight: 600; color: #3D5A4F\">3</div>\n        <div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">Visits today</div>\n      </div>\n      <div style=\"background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px; padding: 12px\">\n        <div style=\"font-size: 22px; font-weight: 600; color: oklch(0.50 0.12 75)\">4</div>\n        <div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">Follow-ups due</div>\n      </div>\n      <div style=\"background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px; padding: 12px\">\n        <div style=\"font-size: 22px; font-weight: 600; color: #3D5A4F\">14</div>\n        <div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">My clients</div>\n      </div>\n    </div>\n\n    <section style=\"display: flex; flex-direction: column; gap: 8px\">\n      <div style=\"display: flex; justify-content: space-between; align-items: baseline\">\n        <h2 style=\"margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: oklch(0.45 0.03 70)\">Today's visits</h2>\n        <a href=\"Caseload.dc.html\" style=\"font-size: 13px; font-weight: 500\">All clients</a>\n      </div>\n      <a href=\"Client.dc.html\" style=\"display: flex; gap: 12px; align-items: center; padding: 14px; background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px; color: inherit; box-shadow: 0 1px 3px oklch(0 0 0 / .06)\">\n        <div style=\"width: 48px; text-align: center; flex-shrink: 0\">\n          <div style=\"font-size: 15px; font-weight: 600\">9:30</div>\n          <div style=\"font-size: 11px; color: oklch(0.50 0.04 55)\">am</div>\n        </div>\n        <div style=\"flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px\">\n          <div style=\"font-size: 15px; font-weight: 600\">Jordan Ellis</div>\n          <div style=\"font-size: 13px; color: oklch(0.50 0.04 55)\">Home visit - Belconnen</div>\n          <div><span class=\"mc-badge mc-badge--terracotta\">Two staff required</span></div>\n        </div>\n        <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"oklch(0.60 0.03 70)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg>\n      </a>\n      <a href=\"Client.dc.html\" style=\"display: flex; gap: 12px; align-items: center; padding: 14px; background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px; color: inherit\">\n        <div style=\"width: 48px; text-align: center; flex-shrink: 0\">\n          <div style=\"font-size: 15px; font-weight: 600\">11:00</div>\n          <div style=\"font-size: 11px; color: oklch(0.50 0.04 55)\">am</div>\n        </div>\n        <div style=\"flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px\">\n          <div style=\"font-size: 15px; font-weight: 600\">Priya Raman</div>\n          <div style=\"font-size: 13px; color: oklch(0.50 0.04 55)\">Phone check-in</div>\n        </div>\n        <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"oklch(0.60 0.03 70)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg>\n      </a>\n      <a href=\"Client.dc.html\" style=\"display: flex; gap: 12px; align-items: center; padding: 14px; background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px; color: inherit\">\n        <div style=\"width: 48px; text-align: center; flex-shrink: 0\">\n          <div style=\"font-size: 15px; font-weight: 600\">2:00</div>\n          <div style=\"font-size: 11px; color: oklch(0.50 0.04 55)\">pm</div>\n        </div>\n        <div style=\"flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px\">\n          <div style=\"font-size: 15px; font-weight: 600\">Walker family</div>\n          <div style=\"font-size: 13px; color: oklch(0.50 0.04 55)\">Family meeting - Tuggeranong office</div>\n        </div>\n        <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"oklch(0.60 0.03 70)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg>\n      </a>\n    </section>\n\n    <section style=\"display: flex; flex-direction: column; gap: 8px\">\n      <h2 style=\"margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: oklch(0.45 0.03 70)\">Follow-ups due</h2>\n      <div style=\"background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px\">\n        <a href=\"Client.dc.html\" style=\"display: flex; gap: 12px; align-items: center; padding: 12px 14px; color: inherit; border-bottom: 1px solid oklch(0.90 0.02 80)\">\n          <div style=\"flex-grow: 1\">\n            <div style=\"font-size: 14px; font-weight: 500\">Housing application check</div>\n            <div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">Jordan Ellis</div>\n          </div>\n          <span class=\"mc-badge mc-badge--amber\">2 days over</span>\n        </a>\n        <a href=\"Client.dc.html\" style=\"display: flex; gap: 12px; align-items: center; padding: 12px 14px; color: inherit; border-bottom: 1px solid oklch(0.90 0.02 80)\">\n          <div style=\"flex-grow: 1\">\n            <div style=\"font-size: 14px; font-weight: 500\">GP referral outcome</div>\n            <div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">Priya Raman</div>\n          </div>\n          <span class=\"mc-badge mc-badge--stone\">Today</span>\n        </a>\n        <a href=\"Client.dc.html\" style=\"display: flex; gap: 12px; align-items: center; padding: 12px 14px; color: inherit\">\n          <div style=\"flex-grow: 1\">\n            <div style=\"font-size: 14px; font-weight: 500\">School attendance plan</div>\n            <div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">Walker family</div>\n          </div>\n          <span class=\"mc-badge mc-badge--stone\">Mon</span>\n        </a>\n      </div>\n    </section>\n  </main>\n\n  <nav aria-label=\"Main\" style=\"display: flex; align-items: center; justify-content: space-around; padding: 8px 12px 22px; background: oklch(0.99 0.005 80); border-top: 1px solid oklch(0.90 0.02 80)\">\n    <a href=\"Main.dc.html\" style=\"display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 64px; padding: 6px 0; color: #2A6F66; font-size: 11px; font-weight: 600\">\n      <svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"9\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"5\"/><rect x=\"14\" y=\"12\" width=\"7\" height=\"9\"/><rect x=\"3\" y=\"16\" width=\"7\" height=\"5\"/></svg>Home</a>\n    <a href=\"Caseload.dc.html\" style=\"display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 64px; padding: 6px 0; color: oklch(0.50 0.04 55); font-size: 11px; font-weight: 500\">\n      <svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/></svg>Clients</a>\n    <a href=\"LogActivity.dc.html\" aria-label=\"Log activity\" style=\"display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 26px; background: #2A6F66; color: #fff; box-shadow: 0 4px 12px oklch(0 0 0 / .15)\">\n      <svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg></a>\n    <a href=\"Client.dc.html\" style=\"display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 64px; padding: 6px 0; color: oklch(0.50 0.04 55); font-size: 11px; font-weight: 500\">\n      <svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"22 12 18 12 15 21 9 3 6 12 2 12\"/></svg>Journeys</a>\n    <a href=\"Caseload.dc.html\" style=\"display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 64px; padding: 6px 0; color: oklch(0.50 0.04 55); font-size: 11px; font-weight: 500\">\n      <svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 11l3 3L22 4\"/><path d=\"M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11\"/></svg>Tasks</a>\n  </nav>\n</div>", "js": "class Component extends DCLogic {\n  renderVals() { return {}; }\n}"}, "Caseload": {"html": "<div style=\"width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: oklch(0.97 0.01 80); color: oklch(0.30 0.04 55); font-family: Inter, system-ui, sans-serif; overflow: hidden\">\n  <header style=\"padding: 20px 20px 12px; display: flex; flex-direction: column; gap: 12px\">\n    <div style=\"display: flex; align-items: center; justify-content: space-between\">\n      <h1 style=\"margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em\">My clients</h1>\n      <span style=\"font-size: 13px; color: oklch(0.50 0.04 55)\">{{count}} shown</span>\n    </div>\n    <label style=\"display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 8px\">\n      <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"oklch(0.50 0.04 55)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg>\n      <input type=\"search\" placeholder=\"Search clients\u2026\" aria-label=\"Search clients\" style=\"flex-grow: 1; border: 0; background: transparent; font: 400 15px Inter, sans-serif; color: inherit; outline: none\">\n    </label>\n    <div role=\"group\" aria-label=\"Filter\" style=\"display: flex; gap: 8px\">\n      <sc-for list=\"{{filters}}\" as=\"f\" hint-placeholder-count=\"4\">\n        <button type=\"button\" onClick=\"{{f.pick}}\" style=\"{{f.style}}\">{{f.label}}</button>\n      </sc-for>\n    </div>\n  </header>\n\n  <main style=\"flex-grow: 1; overflow-y: auto; padding: 4px 20px 20px; display: flex; flex-direction: column; gap: 8px\">\n    <sc-for list=\"{{clients}}\" as=\"c\" hint-placeholder-count=\"6\">\n      <a href=\"Client.dc.html\" style=\"display: flex; gap: 12px; align-items: center; padding: 12px 14px; background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px; color: inherit\">\n        <div class=\"mc-avatar mc-avatar--primary\" style=\"width: 40px; height: 40px; font-size: 14px; font-weight: 600; flex-shrink: 0\">{{c.initials}}</div>\n        <div style=\"flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px\">\n          <div style=\"display: flex; align-items: center; gap: 6px\">\n            <span style=\"font-size: 15px; font-weight: 600\">{{c.name}}</span>\n            <sc-if value=\"{{c.alert}}\" hint-placeholder-val=\"{{false}}\">\n              <svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"#A84536\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"Safety alert\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><line x1=\"12\" y1=\"9\" x2=\"12\" y2=\"13\"/><line x1=\"12\" y1=\"17\" x2=\"12.01\" y2=\"17\"/></svg>\n            </sc-if>\n          </div>\n          <div style=\"font-size: 12px; color: oklch(0.50 0.04 55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis\">{{c.service}} - last contact {{c.last}}</div>\n        </div>\n        <span class=\"{{c.badgeClass}}\">{{c.status}}</span>\n      </a>\n    </sc-for>\n  </main>\n\n  <nav aria-label=\"Main\" style=\"display: flex; align-items: center; justify-content: space-around; padding: 8px 12px 22px; background: oklch(0.99 0.005 80); border-top: 1px solid oklch(0.90 0.02 80)\">\n    <a href=\"Main.dc.html\" style=\"display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 64px; padding: 6px 0; color: oklch(0.50 0.04 55); font-size: 11px; font-weight: 500\">\n      <svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"9\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"5\"/><rect x=\"14\" y=\"12\" width=\"7\" height=\"9\"/><rect x=\"3\" y=\"16\" width=\"7\" height=\"5\"/></svg>Home</a>\n    <a href=\"Caseload.dc.html\" style=\"display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 64px; padding: 6px 0; color: #2A6F66; font-size: 11px; font-weight: 600\">\n      <svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/></svg>Clients</a>\n    <a href=\"LogActivity.dc.html\" aria-label=\"Log activity\" style=\"display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 26px; background: #2A6F66; color: #fff; box-shadow: 0 4px 12px oklch(0 0 0 / .15)\">\n      <svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg></a>\n    <a href=\"Client.dc.html\" style=\"display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 64px; padding: 6px 0; color: oklch(0.50 0.04 55); font-size: 11px; font-weight: 500\">\n      <svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"22 12 18 12 15 21 9 3 6 12 2 12\"/></svg>Journeys</a>\n    <a href=\"Main.dc.html\" style=\"display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 64px; padding: 6px 0; color: oklch(0.50 0.04 55); font-size: 11px; font-weight: 500\">\n      <svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 11l3 3L22 4\"/><path d=\"M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11\"/></svg>Tasks</a>\n  </nav>\n</div>", "js": "class Component extends DCLogic {\n  constructor(p) { super(p); this.state = { filter: 'all' }; }\n  renderVals() {\n    const all = [\n      { initials: 'JE', name: 'Jordan Ellis', service: 'Housing support', last: '3 days ago', status: 'Active', tone: 'sage', alert: true, k: 'active alert' },\n      { initials: 'PR', name: 'Priya Raman', service: 'Wellbeing', last: 'yesterday', status: 'Active', tone: 'sage', alert: false, k: 'active' },\n      { initials: 'WF', name: 'Walker family', service: 'Family support', last: '1 week ago', status: 'Follow-up due', tone: 'amber', alert: false, k: 'active due' },\n      { initials: 'SK', name: 'Sam Kowalski', service: 'Youth outreach', last: '2 days ago', status: 'Active', tone: 'sage', alert: true, k: 'active alert' },\n      { initials: 'AN', name: 'Aisha Nour', service: 'Housing support', last: '5 days ago', status: 'Follow-up due', tone: 'amber', alert: false, k: 'active due' },\n      { initials: 'LB', name: 'Liam Brennan', service: 'Wellbeing', last: '2 weeks ago', status: 'On hold', tone: 'stone', alert: false, k: 'hold' },\n      { initials: 'TM', name: 'Tia Morgan', service: 'Family support', last: 'today', status: 'New', tone: 'teal', alert: false, k: 'active new' },\n    ];\n    const f = this.state.filter;\n    const clients = all\n      .filter((c) => f === 'all' || c.k.includes(f))\n      .map((c) => ({ ...c, badgeClass: 'mc-badge mc-badge--' + c.tone }));\n    const on = 'height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #2A6F66; background: #2A6F66; color: #fff; font: 600 13px Inter, sans-serif; cursor: pointer';\n    const off = 'height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid oklch(0.90 0.02 80); background: oklch(0.99 0.005 80); color: oklch(0.30 0.04 55); font: 500 13px Inter, sans-serif; cursor: pointer';\n    const filters = [['all', 'All'], ['due', 'Due'], ['alert', 'Alerts'], ['new', 'New']].map(([id, label]) => ({\n      label, style: f === id ? on : off, pick: () => this.setState({ filter: id }),\n    }));\n    return { clients, filters, count: clients.length };\n  }\n}"}, "Client": {"html": "<div style=\"width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: oklch(0.97 0.01 80); color: oklch(0.30 0.04 55); font-family: Inter, system-ui, sans-serif; overflow: hidden\">\n  <header style=\"padding: 16px 20px 0; display: flex; flex-direction: column; gap: 12px; background: oklch(0.97 0.01 80)\">\n    <a href=\"Caseload.dc.html\" style=\"display: inline-flex; align-items: center; gap: 6px; height: 32px; font-size: 14px; font-weight: 500; color: oklch(0.50 0.04 55)\">\n      <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"/></svg>My clients</a>\n    <div style=\"display: flex; align-items: center; gap: 12px\">\n      <div class=\"mc-avatar mc-avatar--primary\" style=\"width: 48px; height: 48px; font-size: 17px; font-weight: 600\">JE</div>\n      <div style=\"flex-grow: 1\">\n        <h1 style=\"margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em\">Jordan Ellis</h1>\n        <div style=\"font-size: 13px; color: oklch(0.50 0.04 55)\">34 yrs - <span style=\"font-family: ui-monospace, Menlo, monospace; font-size: 12px\">CL-2026-CBR-00214</span></div>\n      </div>\n      <a href=\"tel:\" aria-label=\"Call Jordan\" style=\"display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 22px; border: 1px solid oklch(0.90 0.02 80); background: oklch(0.99 0.005 80); color: #2A6F66\">\n        <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z\"/></svg></a>\n    </div>\n    <button type=\"button\" onClick=\"{{toggleAlert}}\" aria-expanded=\"{{alertOpen}}\" style=\"display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 12px 14px; border-radius: 10px; border: 1px solid oklch(0.82 0.12 35); background: oklch(0.95 0.04 35); color: oklch(0.40 0.14 35); font-family: inherit; cursor: pointer\">\n      <span style=\"display: flex; align-items: center; gap: 8px; width: 100%\">\n        <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/></svg>\n        <span style=\"flex-grow: 1; font-size: 14px; font-weight: 600\">Safety alert - two staff on site</span>\n        <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg>\n      </span>\n      <sc-if value=\"{{alertOpen}}\" hint-placeholder-val=\"{{false}}\">\n        <span style=\"font-size: 13px; line-height: 1.45; color: oklch(0.35 0.12 35)\">Dog on property. Meet at the front gate and phone ahead. Raised by Mia Thompson, 12 Sep.</span>\n      </sc-if>\n    </button>\n    <div role=\"tablist\" style=\"display: flex; border-bottom: 1px solid oklch(0.90 0.02 80)\">\n      <sc-for list=\"{{tabs}}\" as=\"t\" hint-placeholder-count=\"3\">\n        <button type=\"button\" role=\"tab\" onClick=\"{{t.pick}}\" style=\"{{t.style}}\">{{t.label}}</button>\n      </sc-for>\n    </div>\n  </header>\n\n  <main style=\"flex-grow: 1; overflow-y: auto; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px\">\n    <sc-if value=\"{{isOverview}}\" hint-placeholder-val=\"{{true}}\">\n      <div style=\"display: flex; flex-direction: column; gap: 14px\">\n        <div style=\"display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px\">\n          <div style=\"padding: 12px; border-right: 1px solid oklch(0.90 0.02 80)\"><div style=\"font-size: 20px; font-weight: 600\">83</div><div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">days active</div></div>\n          <div style=\"padding: 12px; border-right: 1px solid oklch(0.90 0.02 80)\"><div style=\"font-size: 20px; font-weight: 600\">5</div><div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">activities</div></div>\n          <div style=\"padding: 12px\"><div style=\"font-size: 20px; font-weight: 600\">2</div><div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">workers</div></div>\n        </div>\n\n        <section style=\"background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px\">\n          <div style=\"font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: oklch(0.45 0.03 70)\">Care journey</div>\n          <div style=\"display: flex; align-items: center; gap: 8px\">\n            <span style=\"font-family: ui-monospace, Menlo, monospace; font-size: 12px\">SEP-2026-CBR-00014</span>\n            <span class=\"mc-badge mc-badge--teal\">Active</span>\n          </div>\n          <div style=\"font-size: 15px; font-weight: 600\">Housing support</div>\n          <div style=\"font-size: 13px; color: oklch(0.50 0.04 55)\">Started 12 Sep 2026 - Mia Thompson (primary)</div>\n        </section>\n\n        <section style=\"background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px\">\n          <div style=\"display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px\">\n            <div style=\"font-size: 15px; font-weight: 600\">Intake progress</div>\n            <div style=\"font-size: 13px; color: oklch(0.50 0.04 55)\">3 of 4</div>\n          </div>\n          <div style=\"display: flex; align-items: center; gap: 10px; min-height: 40px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"oklch(0.50 0.10 145)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg><span style=\"flex-grow: 1; font-size: 14px\">Family background</span></div>\n          <div style=\"display: flex; align-items: center; gap: 10px; min-height: 40px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"oklch(0.50 0.10 145)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg><span style=\"flex-grow: 1; font-size: 14px\">Consent</span><span style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">Verbal - recorded</span></div>\n          <div style=\"display: flex; align-items: center; gap: 10px; min-height: 40px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"#A84536\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6M9 9l6 6\"/></svg><span style=\"flex-grow: 1; font-size: 14px\">Safety assessment</span><a href=\"LogActivity.dc.html\" style=\"font-size: 13px; font-weight: 500\">Start</a></div>\n          <div style=\"display: flex; align-items: center; gap: 10px; min-height: 40px\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"oklch(0.50 0.10 145)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg><span style=\"flex-grow: 1; font-size: 14px\">Documents</span><span style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">1 uploaded</span></div>\n        </section>\n\n        <section style=\"background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px\">\n          <div style=\"font-size: 15px; font-weight: 600\">Family and support network</div>\n          <div style=\"display: flex; align-items: center; gap: 10px; min-height: 40px\">\n            <div class=\"mc-avatar mc-avatar--primary\" style=\"width: 32px; height: 32px; font-size: 12px; font-weight: 600\">KE</div>\n            <div style=\"flex-grow: 1\"><div style=\"font-size: 14px\">Kayla Ellis</div><div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">Partner - lives with Jordan</div></div>\n          </div>\n          <div style=\"display: flex; align-items: center; gap: 10px; min-height: 40px\">\n            <div class=\"mc-avatar mc-avatar--primary\" style=\"width: 32px; height: 32px; font-size: 12px; font-weight: 600\">RE</div>\n            <div style=\"flex-grow: 1\"><div style=\"font-size: 14px\">Riley Ellis</div><div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">Son, 7 - attends Kaleen Primary</div></div>\n          </div>\n        </section>\n      </div>\n    </sc-if>\n\n    <sc-if value=\"{{isActivity}}\" hint-placeholder-val=\"{{false}}\">\n      <div style=\"display: flex; flex-direction: column; gap: 8px\">\n        <sc-for list=\"{{activities}}\" as=\"a\" hint-placeholder-count=\"5\">\n          <div style=\"display: flex; gap: 12px; padding: 12px 14px; background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px\">\n            <div style=\"width: 36px; height: 36px; flex-shrink: 0; border-radius: 8px; background: oklch(0.93 0.015 70); display: flex; align-items: center; justify-content: center; color: oklch(0.45 0.03 70)\">\n              <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/></svg>\n            </div>\n            <div style=\"flex-grow: 1; min-width: 0\">\n              <div style=\"font-size: 14px; font-weight: 600\">{{a.title}}</div>\n              <div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">{{a.type}} - {{a.by}}</div>\n            </div>\n            <div style=\"font-size: 12px; color: oklch(0.50 0.04 55); white-space: nowrap\">{{a.date}}</div>\n          </div>\n        </sc-for>\n      </div>\n    </sc-if>\n\n    <sc-if value=\"{{isPlan}}\" hint-placeholder-val=\"{{false}}\">\n      <div style=\"display: flex; flex-direction: column; gap: 8px\">\n        <sc-for list=\"{{goals}}\" as=\"g\" hint-placeholder-count=\"3\">\n          <div style=\"padding: 14px; background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px; display: flex; flex-direction: column; gap: 8px\">\n            <div style=\"display: flex; justify-content: space-between; gap: 8px\"><span style=\"font-size: 14px; font-weight: 600\">{{g.title}}</span><span class=\"{{g.badgeClass}}\">{{g.status}}</span></div>\n            <div style=\"height: 6px; border-radius: 3px; background: oklch(0.93 0.01 80)\"><div style=\"{{g.bar}}\"></div></div>\n            <div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">{{g.next}}</div>\n          </div>\n        </sc-for>\n      </div>\n    </sc-if>\n  </main>\n\n  <div style=\"padding: 12px 20px 24px; background: oklch(0.99 0.005 80); border-top: 1px solid oklch(0.90 0.02 80); display: flex; gap: 10px\">\n    <a href=\"Client.dc.html\" style=\"display: flex; align-items: center; justify-content: center; height: 48px; padding: 0 16px; border-radius: 8px; border: 1px solid oklch(0.82 0.12 35); color: #A84536; font-size: 14px; font-weight: 600\">Raise alert</a>\n    <a href=\"LogActivity.dc.html\" style=\"flex-grow: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 8px; background: #2A6F66; color: #fff; font-size: 15px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.06)\">\n      <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>Log activity</a>\n  </div>\n</div>", "js": "class Component extends DCLogic {\n  constructor(p) { super(p); this.state = { tab: 'overview', alertOpen: false }; }\n  renderVals() {\n    const tab = this.state.tab;\n    const on = 'flex: 1; height: 44px; border: 0; border-bottom: 2px solid #2A6F66; background: transparent; color: #2A6F66; font: 600 14px Inter, sans-serif; cursor: pointer';\n    const off = 'flex: 1; height: 44px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: oklch(0.50 0.04 55); font: 500 14px Inter, sans-serif; cursor: pointer';\n    const tabs = [['overview', 'Overview'], ['activity', 'Activities'], ['plan', 'Plan']].map(([id, label]) => ({\n      label, style: tab === id ? on : off, pick: () => this.setState({ tab: id }),\n    }));\n    const activities = [\n      { title: 'Home visit - rent arrears plan', type: 'Direct', by: 'Mia Thompson', date: '2 Dec' },\n      { title: 'Called Housing ACT', type: 'Coordination', by: 'Mia Thompson', date: '28 Nov' },\n      { title: 'Food voucher issued', type: 'Direct', by: 'Ben Carter', date: '21 Nov' },\n      { title: 'Consent recorded (verbal)', type: 'Administrative', by: 'Mia Thompson', date: '13 Sep' },\n      { title: 'Enrolled in care journey', type: 'Administrative', by: 'Ana Silva', date: '12 Sep' },\n    ];\n    const bar = (p, c) => 'height: 6px; border-radius: 3px; width: ' + p + '%; background: ' + c;\n    const goals = [\n      { title: 'Secure stable housing', status: 'On track', badgeClass: 'mc-badge mc-badge--sage', bar: bar(60, 'oklch(0.58 0.10 145)'), next: 'Next: housing application check, overdue 2 days' },\n      { title: 'Reduce rent arrears', status: 'Needs attention', badgeClass: 'mc-badge mc-badge--amber', bar: bar(30, 'oklch(0.72 0.14 75)'), next: 'Next: payment plan review, 9 Dec' },\n      { title: 'Riley settled at school', status: 'Done', badgeClass: 'mc-badge mc-badge--teal', bar: bar(100, 'oklch(0.55 0.10 195)'), next: 'Completed 25 Nov' },\n    ];\n    return {\n      tabs, activities, goals,\n      isOverview: tab === 'overview', isActivity: tab === 'activity', isPlan: tab === 'plan',\n      alertOpen: this.state.alertOpen,\n      toggleAlert: () => this.setState({ alertOpen: !this.state.alertOpen }),\n    };\n  }\n}"}, "LogActivity": {"html": "<div style=\"width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: oklch(0.97 0.01 80); color: oklch(0.30 0.04 55); font-family: Inter, system-ui, sans-serif; overflow: hidden\">\n  <header style=\"display: flex; align-items: center; gap: 8px; padding: 14px 12px 12px 20px; border-bottom: 1px solid oklch(0.90 0.02 80); background: oklch(0.99 0.005 80)\">\n    <h1 style=\"flex-grow: 1; margin: 0; font-size: 18px; font-weight: 600\">Log activity</h1>\n    <a href=\"Client.dc.html\" style=\"display: flex; align-items: center; height: 44px; padding: 0 10px; font-size: 14px; font-weight: 500; color: oklch(0.50 0.04 55)\">Cancel</a>\n  </header>\n\n  <div style=\"flex-grow: 1; position: relative; min-height: 0\">\n  <sc-if value=\"{{notDone}}\" hint-placeholder-val=\"{{true}}\">\n  <div style=\"position: absolute; inset: 0; display: flex; flex-direction: column\">\n    <main style=\"flex-grow: 1; overflow-y: auto; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 18px\">\n      <div style=\"display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px\">\n        <div class=\"mc-avatar mc-avatar--primary\" style=\"width: 32px; height: 32px; font-size: 12px; font-weight: 600\">JE</div>\n        <div style=\"flex-grow: 1\"><div style=\"font-size: 14px; font-weight: 600\">Jordan Ellis</div><div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">Housing support - SEP-2026-CBR-00014</div></div>\n        <a href=\"Caseload.dc.html\" style=\"font-size: 13px; font-weight: 500\">Change</a>\n      </div>\n\n      <div style=\"display: flex; flex-direction: column; gap: 6px\">\n        <label for=\"t\" style=\"font-size: 14px; font-weight: 500\">What happened?</label>\n        <input id=\"t\" placeholder=\"Activity title\u2026\" value=\"Home visit - rent arrears plan\" style=\"height: 44px; padding: 0 12px; border: 1px solid oklch(0.90 0.02 80); border-radius: 8px; background: oklch(0.99 0.005 80); font: 400 15px Inter, sans-serif; color: inherit\">\n      </div>\n\n      <div style=\"display: flex; flex-direction: column; gap: 8px\">\n        <div style=\"font-size: 14px; font-weight: 500\">Type</div>\n        <div role=\"group\" aria-label=\"Activity type\" style=\"display: flex; flex-wrap: wrap; gap: 8px\">\n          <sc-for list=\"{{types}}\" as=\"t\" hint-placeholder-count=\"4\">\n            <button type=\"button\" onClick=\"{{t.pick}}\" aria-pressed=\"{{t.on}}\" style=\"{{t.style}}\">{{t.label}}</button>\n          </sc-for>\n        </div>\n      </div>\n\n      <div style=\"display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px\">\n        <div style=\"display: flex; flex-direction: column; gap: 6px\">\n          <label for=\"d\" style=\"font-size: 14px; font-weight: 500\">When</label>\n          <input id=\"d\" value=\"Today, 9:30 am\" style=\"height: 44px; padding: 0 12px; border: 1px solid oklch(0.90 0.02 80); border-radius: 8px; background: oklch(0.99 0.005 80); font: 400 15px Inter, sans-serif; color: inherit; min-width: 0\">\n        </div>\n        <div style=\"display: flex; flex-direction: column; gap: 6px\">\n          <label for=\"m\" style=\"font-size: 14px; font-weight: 500\">Duration</label>\n          <input id=\"m\" value=\"45 min\" style=\"height: 44px; padding: 0 12px; border: 1px solid oklch(0.90 0.02 80); border-radius: 8px; background: oklch(0.99 0.005 80); font: 400 15px Inter, sans-serif; color: inherit; min-width: 0\">\n        </div>\n      </div>\n\n      <div style=\"display: flex; flex-direction: column; gap: 6px\">\n        <div style=\"display: flex; justify-content: space-between; align-items: center\">\n          <label for=\"n\" style=\"font-size: 14px; font-weight: 500\">Notes</label>\n          <button type=\"button\" style=\"display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 16px; border: 1px solid oklch(0.90 0.02 80); background: oklch(0.99 0.005 80); color: #2A6F66; font: 500 13px Inter, sans-serif\">\n            <svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"22\"/></svg>Dictate</button>\n        </div>\n        <textarea id=\"n\" rows=\"4\" placeholder=\"Keep it brief - who, what, next step\u2026\" style=\"padding: 10px 12px; border: 1px solid oklch(0.90 0.02 80); border-radius: 8px; background: oklch(0.99 0.005 80); font: 400 15px/1.45 Inter, sans-serif; color: inherit; resize: none\">Met Jordan and Kayla at home. Agreed a fortnightly payment plan for arrears. Jordan will bring payslips Monday.</textarea>\n      </div>\n\n      <div style=\"display: flex; flex-direction: column; gap: 10px; padding: 14px; background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px\">\n        <label style=\"display: flex; align-items: center; gap: 10px; min-height: 32px; cursor: pointer\">\n          <span style=\"flex-grow: 1; font-size: 14px; font-weight: 500\">Follow-up needed</span>\n          <input type=\"checkbox\" checked=\"{{followUp}}\" onChange=\"{{toggleFollow}}\" style=\"width: 22px; height: 22px; accent-color: #2A6F66\">\n        </label>\n        <sc-if value=\"{{followUp}}\" hint-placeholder-val=\"{{true}}\">\n          <div style=\"display: flex; gap: 8px\">\n            <sc-for list=\"{{whens}}\" as=\"w\" hint-placeholder-count=\"3\">\n              <button type=\"button\" onClick=\"{{w.pick}}\" aria-pressed=\"{{w.on}}\" style=\"{{w.style}}\">{{w.label}}</button>\n            </sc-for>\n          </div>\n        </sc-if>\n      </div>\n\n      <div style=\"display: flex; align-items: center; gap: 8px; font-size: 12px; color: oklch(0.50 0.04 55)\">\n        <svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\"/></svg>\n        Saved on this phone - syncs when you are back online\n      </div>\n    </main>\n\n    <div style=\"padding: 12px 20px 24px; background: oklch(0.99 0.005 80); border-top: 1px solid oklch(0.90 0.02 80); display: flex; gap: 10px\">\n      <a href=\"Client.dc.html\" style=\"display: flex; align-items: center; justify-content: center; height: 48px; padding: 0 18px; border-radius: 8px; border: 1px solid oklch(0.90 0.02 80); color: oklch(0.30 0.04 55); font-size: 14px; font-weight: 600\">Save draft</a>\n      <button type=\"button\" onClick=\"{{complete}}\" style=\"flex-grow: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border: 0; border-radius: 8px; background: #2A6F66; color: #fff; font: 600 15px Inter, sans-serif; cursor: pointer\">\n        <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Complete activity</button>\n    </div>\n  </div>\n  </sc-if>\n\n  <sc-if value=\"{{done}}\" hint-placeholder-val=\"{{false}}\">\n    <main style=\"position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 32px; text-align: center\">\n      <div style=\"width: 64px; height: 64px; border-radius: 32px; background: oklch(0.92 0.05 145); color: oklch(0.42 0.08 145); display: flex; align-items: center; justify-content: center\">\n        <svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>\n      </div>\n      <h2 style=\"margin: 0; font-size: 20px; font-weight: 600\">Activity logged</h2>\n      <p style=\"margin: 0; font-size: 14px; line-height: 1.5; color: oklch(0.50 0.04 55)\">Added to Jordan's care journey. {{followNote}}</p>\n      <p style=\"margin: 8px 0 0; font-style: italic; font-size: 14px; color: oklch(0.40 0.08 55)\">M\u0101 te rongo, ka m\u014dhio</p>\n      <p style=\"margin: 0; font-size: 12px; color: oklch(0.50 0.04 55)\">Through listening comes knowledge</p>\n      <a href=\"Client.dc.html\" style=\"margin-top: 12px; display: flex; align-items: center; justify-content: center; height: 48px; width: 100%; border-radius: 8px; background: #2A6F66; color: #fff; font-size: 15px; font-weight: 600\">Back to Jordan</a>\n      <a href=\"Main.dc.html\" style=\"display: flex; align-items: center; justify-content: center; height: 44px; font-size: 14px; font-weight: 500\">Go to today</a>\n    </main>\n  </sc-if>\n  </div>\n</div>", "js": "class Component extends DCLogic {\n  constructor(p) { super(p); this.state = { type: 'direct', followUp: true, when: 'mon', done: false }; }\n  renderVals() {\n    const s = this.state;\n    const chip = (on) => on\n      ? 'height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #2A6F66; background: #E5F0EE; color: #235D55; font: 600 14px Inter, sans-serif; cursor: pointer'\n      : 'height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid oklch(0.90 0.02 80); background: oklch(0.99 0.005 80); color: oklch(0.30 0.04 55); font: 500 14px Inter, sans-serif; cursor: pointer';\n    const types = [['direct', 'Direct'], ['coord', 'Coordination'], ['admin', 'Admin'], ['incident', 'Incident']].map(([id, label]) => ({\n      label, on: s.type === id, style: chip(s.type === id), pick: () => this.setState({ type: id }),\n    }));\n    const whenLabels = { tom: 'Tomorrow', mon: 'Monday', week: 'In a week' };\n    const whens = Object.keys(whenLabels).map((id) => ({\n      label: whenLabels[id], on: s.when === id, style: chip(s.when === id), pick: () => this.setState({ when: id }),\n    }));\n    return {\n      types, whens,\n      followUp: s.followUp,\n      toggleFollow: () => this.setState({ followUp: !s.followUp }),\n      done: s.done, notDone: !s.done,\n      complete: () => this.setState({ done: true }),\n      followNote: s.followUp ? 'Follow-up set for ' + whenLabels[s.when].toLowerCase() + '.' : 'No follow-up set.',\n    };\n  }\n}"}, "LeadHome": {"html": "<div style=\"width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: oklch(0.97 0.01 80); color: oklch(0.30 0.04 55); font-family: Inter, system-ui, sans-serif; overflow: hidden\">\n  <header style=\"padding: 20px 20px 12px; display: flex; flex-direction: column; gap: 14px\">\n    <div style=\"display: flex; align-items: center; gap: 10px\">\n      <img src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Im1hbmFha2ktaHViIiBjeD0iNTAlIiBjeT0iNTAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iMSI+PC9zdG9wPgogICAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iI0U4RURFOCIgc3RvcC1vcGFjaXR5PSIxIj48L3N0b3A+CiAgICAgIDxzdG9wIG9mZnNldD0iODAlIiBzdG9wLWNvbG9yPSIjOUFBQjlBIiBzdG9wLW9wYWNpdHk9IjEiPjwvc3RvcD4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMkMzRTM1IiBzdG9wLW9wYWNpdHk9IjEiPjwvc3RvcD4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxsaW5lIHgxPSI2MCIgeTE9IjMwIiB4Mj0iODUiIHkyPSI0NSIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSI4NSIgeTE9IjQ1IiB4Mj0iODUiIHkyPSI3NSIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSI4NSIgeTE9Ijc1IiB4Mj0iNjAiIHkyPSI5MCIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSI2MCIgeTE9IjkwIiB4Mj0iMzUiIHkyPSI3NSIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSIzNSIgeTE9Ijc1IiB4Mj0iMzUiIHkyPSI0NSIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSIzNSIgeTE9IjQ1IiB4Mj0iNjAiIHkyPSIzMCIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iMzAiIHI9IjgiIGZpbGw9IiM1RjlFQTAiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iNDUiIHI9IjgiIGZpbGw9IiM2QjdGNUEiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iNzUiIHI9IjgiIGZpbGw9IiNCODg2MEIiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iOTAiIHI9IjgiIGZpbGw9IiM1RjlFQTAiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9IjM1IiBjeT0iNzUiIHI9IjgiIGZpbGw9IiNCODg2MEIiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9IjM1IiBjeT0iNDUiIHI9IjgiIGZpbGw9IiM2QjdGNUEiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjEyIiBmaWxsPSJ1cmwoI21hbmFha2ktaHViKSI+PC9jaXJjbGU+Cjwvc3ZnPg==\" alt=\"Manaaki Central\" style=\"width: 32px; height: 32px\">\n      <div style=\"flex-grow: 1; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: #3D5A4F\">Manaaki Central</div>\n      <a href=\"Lock.dc.html\" aria-label=\"Lock app\" style=\"display: flex; padding: 4px; margin: -4px\"><span class=\"mc-avatar mc-avatar--primary\" style=\"width: 36px; height: 36px; font-size: 13px; font-weight: 600\">AS</span></a>\n    </div>\n    <nav aria-label=\"Switch view\" style=\"display: flex; padding: 4px; border-radius: 10px; background: oklch(0.93 0.01 80); gap: 4px\">\n      <a href=\"Main.dc.html\" style=\"flex: 1; text-align: center; padding: 8px 0; border-radius: 8px; color: oklch(0.50 0.04 55); font-size: 13px; font-weight: 500\">Case worker</a>\n      <a href=\"LeadHome.dc.html\" style=\"flex: 1; text-align: center; padding: 8px 0; border-radius: 8px; background: oklch(0.99 0.005 80); color: oklch(0.30 0.04 55); font-size: 13px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.06)\">Team lead</a>\n    </nav>\n    <div>\n      <div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">Family support team - Belconnen</div>\n      <h1 style=\"margin: 2px 0 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em\">Morning, Ana</h1>\n    </div>\n  </header>\n\n  <main style=\"flex-grow: 1; overflow-y: auto; padding: 4px 20px 20px; display: flex; flex-direction: column; gap: 18px\">\n    <div style=\"display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px\">\n      <div style=\"background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px; padding: 12px\">\n        <div style=\"font-size: 22px; font-weight: 600; color: #3D5A4F\">{{waiting}}</div>\n        <div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">Referrals to allocate</div>\n      </div>\n      <div style=\"background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px; padding: 12px\">\n        <div style=\"font-size: 22px; font-weight: 600; color: #A84536\">2</div>\n        <div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">Open safety alerts</div>\n      </div>\n      <div style=\"background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px; padding: 12px\">\n        <div style=\"font-size: 22px; font-weight: 600; color: oklch(0.50 0.12 75)\">5</div>\n        <div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">Overdue follow-ups</div>\n      </div>\n      <div style=\"background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px; padding: 12px\">\n        <div style=\"font-size: 22px; font-weight: 600; color: #3D5A4F\">61</div>\n        <div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">Active clients</div>\n      </div>\n    </div>\n\n    <section style=\"display: flex; flex-direction: column; gap: 8px\">\n      <h2 style=\"margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: oklch(0.45 0.03 70)\">Waiting for allocation</h2>\n      <sc-for list=\"{{referrals}}\" as=\"r\" hint-placeholder-count=\"3\">\n        <div style=\"padding: 14px; background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px; display: flex; flex-direction: column; gap: 10px\">\n          <div style=\"display: flex; gap: 10px; align-items: flex-start\">\n            <div style=\"flex-grow: 1\">\n              <div style=\"font-size: 15px; font-weight: 600\">{{r.name}}</div>\n              <div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">{{r.detail}}</div>\n            </div>\n            <span class=\"{{r.badgeClass}}\">{{r.age}}</span>\n          </div>\n          <sc-if value=\"{{r.open}}\" hint-placeholder-val=\"{{true}}\">\n            <div style=\"display: flex; gap: 8px; align-items: center\">\n              <span style=\"flex-grow: 1; font-size: 13px; color: oklch(0.50 0.04 55)\">Suggested: {{r.suggest}}</span>\n              <button type=\"button\" onClick=\"{{r.allocate}}\" style=\"height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: #2A6F66; color: #fff; font: 600 14px Inter, sans-serif; cursor: pointer\">Allocate</button>\n            </div>\n          </sc-if>\n          <sc-if value=\"{{r.allocated}}\" hint-placeholder-val=\"{{false}}\">\n            <div style=\"display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: oklch(0.42 0.08 145)\">\n              <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Allocated to {{r.suggest}}</div>\n          </sc-if>\n        </div>\n      </sc-for>\n    </section>\n\n    <section style=\"display: flex; flex-direction: column; gap: 8px\">\n      <h2 style=\"margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: oklch(0.45 0.03 70)\">Safety alerts</h2>\n      <div style=\"background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px\">\n        <a href=\"Client.dc.html\" style=\"display: flex; gap: 10px; align-items: center; padding: 12px 14px; color: inherit; border-bottom: 1px solid oklch(0.90 0.02 80)\">\n          <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"#A84536\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/></svg>\n          <div style=\"flex-grow: 1\"><div style=\"font-size: 14px; font-weight: 500\">Jordan Ellis - two staff on site</div><div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">Visit today 9:30 am - Mia and Ben</div></div>\n        </a>\n        <a href=\"Client.dc.html\" style=\"display: flex; gap: 10px; align-items: center; padding: 12px 14px; color: inherit\">\n          <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"#A84536\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/></svg>\n          <div style=\"flex-grow: 1\"><div style=\"font-size: 14px; font-weight: 500\">Sam Kowalski - no home visits</div><div style=\"font-size: 12px; color: oklch(0.50 0.04 55)\">Raised by Josh Lee, 1 Dec</div></div>\n        </a>\n      </div>\n    </section>\n\n    <section style=\"display: flex; flex-direction: column; gap: 10px\">\n      <h2 style=\"margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: oklch(0.45 0.03 70)\">Team caseload</h2>\n      <div style=\"background: oklch(0.99 0.005 80); border: 1px solid oklch(0.90 0.02 80); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px\">\n        <sc-for list=\"{{team}}\" as=\"m\" hint-placeholder-count=\"4\">\n          <div style=\"display: flex; flex-direction: column; gap: 5px\">\n            <div style=\"display: flex; justify-content: space-between; font-size: 13px\"><span style=\"font-weight: 500\">{{m.name}}</span><span style=\"color: oklch(0.50 0.04 55)\">{{m.count}} of 16</span></div>\n            <div style=\"height: 6px; border-radius: 3px; background: oklch(0.93 0.01 80)\"><div style=\"{{m.bar}}\"></div></div>\n          </div>\n        </sc-for>\n      </div>\n    </section>\n  </main>\n\n  <nav aria-label=\"Main\" style=\"display: flex; align-items: center; justify-content: space-around; padding: 8px 12px 22px; background: oklch(0.99 0.005 80); border-top: 1px solid oklch(0.90 0.02 80)\">\n    <a href=\"LeadHome.dc.html\" style=\"display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 64px; padding: 6px 0; color: #2A6F66; font-size: 11px; font-weight: 600\">\n      <svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"9\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"5\"/><rect x=\"14\" y=\"12\" width=\"7\" height=\"9\"/><rect x=\"3\" y=\"16\" width=\"7\" height=\"5\"/></svg>Home</a>\n    <a href=\"Caseload.dc.html\" style=\"display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 64px; padding: 6px 0; color: oklch(0.50 0.04 55); font-size: 11px; font-weight: 500\">\n      <svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/></svg>Clients</a>\n    <a href=\"LogActivity.dc.html\" aria-label=\"Log activity\" style=\"display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 26px; background: #2A6F66; color: #fff; box-shadow: 0 4px 12px oklch(0 0 0 / .15)\">\n      <svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg></a>\n    <a href=\"Client.dc.html\" style=\"display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 64px; padding: 6px 0; color: oklch(0.50 0.04 55); font-size: 11px; font-weight: 500\">\n      <svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"22 12 18 12 15 21 9 3 6 12 2 12\"/></svg>Journeys</a>\n    <a href=\"LeadHome.dc.html\" style=\"display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 64px; padding: 6px 0; color: oklch(0.50 0.04 55); font-size: 11px; font-weight: 500\">\n      <svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 11l3 3L22 4\"/><path d=\"M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11\"/></svg>Tasks</a>\n  </nav>\n</div>", "js": "class Component extends DCLogic {\n  constructor(p) { super(p); this.state = { done: {} }; }\n  renderVals() {\n    const done = this.state.done;\n    const base = [\n      { id: 'a', name: 'Tia Morgan', detail: 'Self-referral - family support', age: '2 days', tone: 'amber', suggest: 'Mia Thompson' },\n      { id: 'b', name: 'Noah Fitzgerald', detail: 'School counsellor - youth outreach', age: 'Today', tone: 'stone', suggest: 'Josh Lee' },\n      { id: 'c', name: 'Grace Okafor', detail: 'GP referral - wellbeing', age: 'Today', tone: 'stone', suggest: 'Ben Carter' },\n    ];\n    const referrals = base.map((r) => ({\n      ...r,\n      badgeClass: 'mc-badge mc-badge--' + r.tone,\n      open: !done[r.id], allocated: !!done[r.id],\n      allocate: () => this.setState({ done: { ...done, [r.id]: true } }),\n    }));\n    const bar = (n) => {\n      const pct = Math.round((n / 16) * 100);\n      const c = n >= 16 ? '#A84536' : n >= 14 ? 'oklch(0.72 0.14 75)' : '#2A6F66';\n      return 'height: 6px; border-radius: 3px; width: ' + pct + '%; background: ' + c;\n    };\n    const team = [['Ruby Hart', 16], ['Mia Thompson', 14], ['Ben Carter', 12], ['Josh Lee', 9]].map(([name, count]) => ({ name, count, bar: bar(count) }));\n    return { referrals, team, waiting: referrals.filter((r) => r.open).length };\n  }\n}"}, "Lock": {"html": "<div style=\"width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; background: oklch(0.97 0.01 80); color: oklch(0.30 0.04 55); font-family: Inter, system-ui, sans-serif; padding: 80px 24px 28px; text-align: center\">\n  <img src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Im1hbmFha2ktaHViIiBjeD0iNTAlIiBjeT0iNTAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iMSI+PC9zdG9wPgogICAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iI0U4RURFOCIgc3RvcC1vcGFjaXR5PSIxIj48L3N0b3A+CiAgICAgIDxzdG9wIG9mZnNldD0iODAlIiBzdG9wLWNvbG9yPSIjOUFBQjlBIiBzdG9wLW9wYWNpdHk9IjEiPjwvc3RvcD4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMkMzRTM1IiBzdG9wLW9wYWNpdHk9IjEiPjwvc3RvcD4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxsaW5lIHgxPSI2MCIgeTE9IjMwIiB4Mj0iODUiIHkyPSI0NSIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSI4NSIgeTE9IjQ1IiB4Mj0iODUiIHkyPSI3NSIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSI4NSIgeTE9Ijc1IiB4Mj0iNjAiIHkyPSI5MCIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSI2MCIgeTE9IjkwIiB4Mj0iMzUiIHkyPSI3NSIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSIzNSIgeTE9Ijc1IiB4Mj0iMzUiIHkyPSI0NSIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxsaW5lIHgxPSIzNSIgeTE9IjQ1IiB4Mj0iNjAiIHkyPSIzMCIgc3Ryb2tlPSIjQTg0NTM2IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNiI+PC9saW5lPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iMzAiIHI9IjgiIGZpbGw9IiM1RjlFQTAiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iNDUiIHI9IjgiIGZpbGw9IiM2QjdGNUEiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iNzUiIHI9IjgiIGZpbGw9IiNCODg2MEIiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iOTAiIHI9IjgiIGZpbGw9IiM1RjlFQTAiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9IjM1IiBjeT0iNzUiIHI9IjgiIGZpbGw9IiNCODg2MEIiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9IjM1IiBjeT0iNDUiIHI9IjgiIGZpbGw9IiM2QjdGNUEiPjwvY2lyY2xlPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjEyIiBmaWxsPSJ1cmwoI21hbmFha2ktaHViKSI+PC9jaXJjbGU+Cjwvc3ZnPg==\" alt=\"Manaaki Central\" style=\"width: 48px; height: 48px\">\n  <div class=\"mc-avatar mc-avatar--primary\" style=\"width: 72px; height: 72px; font-size: 24px; font-weight: 600; margin-top: 48px\">MT</div>\n  <h1 style=\"margin: 14px 0 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em\">Mia Thompson</h1>\n  <p style=\"margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: oklch(0.50 0.04 55)\">Locked to protect your clients' privacy</p>\n\n  <sc-if value=\"{{checking}}\" hint-placeholder-val=\"{{false}}\">\n    <div style=\"margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 10px; color: #2A6F66\">\n      <svg viewBox=\"0 0 24 24\" width=\"56\" height=\"56\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/><path d=\"M9 9h.01\"/><path d=\"M15 9h.01\"/></svg>\n      <span style=\"font-size: 14px; font-weight: 500\">Face ID recognised</span>\n      <a href=\"Main.dc.html\" style=\"margin-top: 8px; display: flex; align-items: center; justify-content: center; height: 48px; width: 280px; border-radius: 8px; background: #2A6F66; color: #fff; font-size: 15px; font-weight: 600\">Open Manaaki Central</a>\n    </div>\n  </sc-if>\n  <sc-if value=\"{{idle}}\" hint-placeholder-val=\"{{true}}\">\n    <button type=\"button\" onClick=\"{{unlock}}\" style=\"margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 24px; border: 0; border-radius: 16px; background: transparent; color: #2A6F66; font: 500 14px Inter, sans-serif; cursor: pointer\">\n      <svg viewBox=\"0 0 24 24\" width=\"56\" height=\"56\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/><path d=\"M9 9h.01\"/><path d=\"M15 9h.01\"/></svg>\n      Tap to unlock with Face ID\n    </button>\n  </sc-if>\n\n  <div style=\"flex-grow: 1\"></div>\n  <a href=\"Lock.dc.html\" style=\"display: flex; align-items: center; justify-content: center; height: 44px; font-size: 14px; font-weight: 500\">Use PIN</a>\n  <a href=\"SignIn.dc.html\" style=\"display: flex; align-items: center; justify-content: center; height: 44px; font-size: 14px; font-weight: 500; color: oklch(0.50 0.04 55)\">Sign out</a>\n</div>", "js": "class Component extends DCLogic {\n  constructor(p) { super(p); this.state = { ok: false }; }\n  renderVals() {\n    return { checking: this.state.ok, idle: !this.state.ok, unlock: () => this.setState({ ok: true }) };\n  }\n}"}};
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(p) { this.state = Object.assign({}, this.state, typeof p === 'function' ? p(this.state) : p); render(); }
+  forceUpdate() { render(); }
+}
+const classes = {};
+for (const k in SCREENS) classes[k] = new Function('DCLogic', SCREENS[k].js + '\nreturn Component;')(DCLogic);
+let current = null, inst = null;
+const host = document.getElementById('screen');
+
+function look(path, scope) {
+  path = path.trim();
+  if (path === 'true') return true; if (path === 'false') return false;
+  if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+  const parts = path.split('.');
+  for (let i = scope.length - 1; i >= 0; i--) {
+    if (scope[i] && parts[0] in scope[i]) { let v = scope[i]; for (const p of parts) v = v == null ? v : v[p]; return v; }
+  }
+  return undefined;
+}
+const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+const whole = (s) => { const m = s.match(/^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/); return m ? m[1] : null; };
+const interp = (s, scope) => s.replace(HOLE, (_, p) => { const v = look(p, scope); return v == null ? '' : String(v); });
+
+const SVGNS = 'http://www.w3.org/2000/svg';
+function walk(node, scope, out) {
+  if (node.nodeType === 3) { out.appendChild(document.createTextNode(interp(node.nodeValue, scope))); return; }
+  if (node.nodeType !== 1) return;
+  const tag = node.tagName.toLowerCase();
+  if (tag === 'sc-if') {
+    if (look(whole(node.getAttribute('value')) || 'false', scope)) node.childNodes.forEach((c) => walk(c, scope, out));
+    return;
+  }
+  if (tag === 'sc-for') {
+    const list = look(whole(node.getAttribute('list')), scope) || [];
+    const as = node.getAttribute('as') || 'item';
+    list.forEach((it, i) => node.childNodes.forEach((c) => walk(c, scope.concat([{ [as]: it, $index: i }]), out)));
+    return;
+  }
+  const isSvg = tag === 'svg' || (out.namespaceURI === SVGNS && out.nodeType === 1);
+  const el = isSvg ? document.createElementNS(SVGNS, node.localName) : document.createElement(tag);
+  for (const a of node.attributes) {
+    if (a.name.startsWith('hint-')) continue;
+    const w = whole(a.value);
+    if (w !== null) {
+      const v = look(w, scope);
+      if (/^on[a-z]/i.test(a.name)) { if (typeof v === 'function') el.addEventListener(a.name.slice(2).toLowerCase(), v); continue; }
+      if (a.name === 'checked') { el.checked = !!v; continue; }
+      if (typeof v === 'boolean') { if (a.name.startsWith('aria-')) el.setAttribute(a.name, String(v)); else if (v) el.setAttribute(a.name, ''); continue; }
+      if (v != null) el.setAttribute(a.name, String(v));
+    } else el.setAttribute(a.name, interp(a.value, scope));
+  }
+  if (tag === 'textarea') el.textContent = node.textContent;
+  else node.childNodes.forEach((c) => walk(c, scope, el));
+  out.appendChild(el);
+}
+
+const parsed = {};
+function tpl(name) {
+  if (!parsed[name]) { const t = document.createElement('template'); t.innerHTML = SCREENS[name].html; parsed[name] = t.content; }
+  return parsed[name];
+}
+
+function render() {
+  const keep = {}, scrolls = [];
+  host.querySelectorAll('input[id],textarea[id]').forEach((e) => { if (e.type !== 'checkbox') keep[e.id] = e.value; });
+  host.querySelectorAll('main').forEach((m) => scrolls.push(m.scrollTop));
+  const frag = document.createDocumentFragment();
+  tpl(current).childNodes.forEach((c) => walk(c, [inst.renderVals()], frag));
+  host.replaceChildren(frag);
+  for (const id in keep) { const e = host.querySelector('#' + id); if (e) e.value = keep[id]; }
+  host.querySelectorAll('main').forEach((m, i) => { if (scrolls[i]) m.scrollTop = scrolls[i]; });
+}
+
+function go(name) {
+  if (!SCREENS[name]) return;
+  current = name; inst = new classes[name]({});
+  render(); fit();
+  document.querySelectorAll('#menu button').forEach((b) => b.classList.toggle('on', b.dataset.go === name));
+  if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
+}
+
+host.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href]'); if (!a) return;
+  const m = a.getAttribute('href').match(/^([A-Za-z]+)\.dc\.html$/);
+  e.preventDefault();
+  if (m) go(m[1]);
+});
+document.querySelectorAll('#menu button').forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
+
+function fit() {
+  const d = document.getElementById('device');
+  const small = innerWidth <= 820;
+  if (small) { d.style.transform = ''; d.style.margin = ''; return; }
+  const s = small ? Math.min(innerWidth / 390, innerHeight / 844) : Math.min(1, (innerHeight - 60) / 844);
+  d.style.transform = 'scale(' + s + ')';
+  d.style.margin = small ? '0' : ((844 * (s - 1)) / 2) + 'px ' + ((390 * (s - 1)) / 2) + 'px';
+  if (small) d.style.margin = ((844 * (s - 1)) / 2) + 'px ' + ((390 * (s - 1)) / 2) + 'px';
+}
+addEventListener('resize', fit);
+function goFull() {
+  const el = document.documentElement;
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone || document.fullscreenElement || !el.requestFullscreen || innerWidth > 820) return;
+  try { const r = el.requestFullscreen({ navigationUI: 'hide' }); if (r && r.catch) r.catch(() => {}); } catch (e) {}
+}
+document.addEventListener('click', goFull, true);
+go((location.hash || '').slice(1) in SCREENS ? location.hash.slice(1) : 'SignIn');
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F3EC">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MC Exec">
+<title>Manaaki Central Exec</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE calm, plain, for a CFO between meetings
+   IDEA the monthly finance pack, folded into a phone
+   PICTURE the funding flow (sankey), two readable halves
+   COLOUR Manaaki earth palette: cream ground, pounamu actions, terracotta for risk
+   TYPE Inter, 4 sizes; LAYOUT one column, bottom tabs, safe-area aware */
+:root{--bg:#F7F3EC;--card:#FDFBF8;--ink:#3B2E22;--muted:#7A6B5C;--line:#E6DFD3;--pounamu:#2A6F66;--pounamu-dk:#235D55;--pounamu-lt:#E5F0EE;--terra:#A84536;--terra-lt:#F8E7E2;--amber:#8A6414;--amber-lt:#FBF1DC;--sage:#4F6B45;--sage-lt:#EAF1E5;--stone-lt:#EFEAE2}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+a{color:var(--pounamu);text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:560px;margin:0 auto;background:var(--bg)}
+main{flex:1;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 16px) 18px 24px;-webkit-overflow-scrolling:touch}
+nav.tabs{display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(env(safe-area-inset-bottom) + 8px)}
+nav.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;border:0;background:none;color:var(--muted);font-size:11px;font-weight:500;cursor:pointer}
+nav.tabs button.on{color:var(--pounamu);font-weight:600}
+nav.tabs svg{width:22px;height:22px}
+</style>
+</head>
+<body>
+<div id="app">
+<style>
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.top img{width:30px;height:30px}
+.top .t{flex:1;font-weight:600;color:#3D5A4F;letter-spacing:-.01em}
+.role{font-size:12px;font-weight:600;color:var(--pounamu-dk);background:var(--pounamu-lt);padding:4px 10px;border-radius:12px}
+h1{margin:0 0 2px;font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-.01em}
+h2{margin:22px 0 8px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#6B5E50}
+.sub{font-size:13px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stack{display:flex;flex-direction:column;gap:8px}
+.big{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.bar{height:8px;border-radius:4px;background:var(--stone-lt);position:relative;overflow:hidden;margin-top:10px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--pounamu)}
+.bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1}
+.badge{display:inline-block;font-size:12px;font-weight:500;padding:2px 9px;border-radius:6px;border:1px solid;white-space:nowrap}
+.b-terra{background:var(--terra-lt);color:#8A3426;border-color:#EBC4BA}
+.b-amber{background:var(--amber-lt);color:var(--amber);border-color:#EED7A6}
+.b-sage{background:var(--sage-lt);color:var(--sage);border-color:#CADBC0}
+.b-stone{background:var(--stone-lt);color:#5E5246;border-color:var(--line)}
+.alert{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.alert .dot{width:10px;height:10px;border-radius:5px;margin-top:6px;flex:none}
+.alert .tt{font-weight:600;font-size:15px}
+.alert .dd{font-size:13px;color:var(--muted)}
+.seg{display:flex;padding:4px;gap:4px;background:#ECE6DC;border-radius:10px}
+.seg button{flex:1;min-height:38px;border:0;border-radius:8px;background:none;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.fig{position:relative;margin-top:12px}
+.fig svg{display:block;width:100%}
+.link{cursor:pointer}
+.callout{border-left:0;background:var(--terra-lt);border:1px solid #EBC4BA;color:#6E2A1F;border-radius:12px;padding:12px 14px;font-size:14px}
+.tbtn{border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:40px;padding:0 14px;font-size:13px;font-weight:600;color:var(--pounamu);cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:600;color:#6B5E50;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:8px 4px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.svc{display:block;width:100%;text-align:left;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.svc .nm{font-weight:600;font-size:15px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kv .card{padding:12px}
+.kv .v{font-size:20px;font-weight:600}
+.kv .l{font-size:12px;color:var(--muted)}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:40px;border:0;background:none;color:var(--muted);font-weight:500;padding:0;cursor:pointer}
+.install{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--pounamu);color:#fff;border:0;width:100%;text-align:left;cursor:pointer;margin-bottom:14px}
+.note{font-size:12px;color:var(--muted);margin-top:16px}
+.greyed{opacity:.55}
+.fab{position:absolute;right:16px;bottom:calc(env(safe-area-inset-bottom) + 78px);display:flex;align-items:center;gap:8px;height:52px;padding:0 18px 0 14px;border:0;border-radius:26px;background:var(--pounamu);color:#fff;font-weight:600;font-size:15px;box-shadow:0 6px 16px rgba(0,0,0,.22);cursor:pointer;z-index:5}
+.sheet{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:10}
+.sheet[hidden]{display:none}
+.sh-top{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 12px 10px 18px;border-bottom:1px solid var(--line);background:var(--card)}
+.sh-top .x{width:44px;height:44px;border:0;background:none;border-radius:22px;cursor:pointer;color:var(--muted)}
+.chat{flex:1;overflow-y:auto;padding:16px 16px 8px;display:flex;flex-direction:column;gap:12px}
+.me{align-self:flex-end;max-width:85%;background:var(--pounamu);color:#fff;padding:10px 14px;border-radius:16px 16px 4px 16px}
+.ai{align-self:stretch;background:var(--card);border:1px solid var(--line);padding:12px 14px;border-radius:16px 16px 16px 4px;font-size:14.5px}
+.ai p{margin:0 0 8px}.ai ul{margin:0 0 8px;padding-left:18px}
+.src{font-size:12px;color:var(--muted);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:18px;min-height:38px;padding:6px 14px;font-size:13.5px;text-align:left;cursor:pointer;color:var(--ink)}
+.ask{display:flex;gap:8px;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);border-top:1px solid var(--line);background:var(--card)}
+.ask input{flex:1;height:46px;border:1px solid var(--line);border-radius:23px;padding:0 16px;font:16px Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.ask button{width:46px;height:46px;border-radius:23px;border:0;background:var(--pounamu);color:#fff;cursor:pointer}
+.dots span{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:4px;background:var(--muted);animation:bl 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,100%{opacity:.25}50%{opacity:1}}
+.hb{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;align-items:center;gap:8px;font-size:12.5px;margin:5px 0}
+.hb .tr{height:14px;position:relative}
+.hb .tr i{position:absolute;top:0;bottom:0;border-radius:3px}
+.hb .tr b{position:absolute;top:-3px;bottom:-3px;left:50%;width:1px;background:#B8AC9C}
+</style>
+<main id="main" aria-live="polite"></main>
+<nav class="tabs" aria-label="Main">
+  <button data-tab="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Overview</button>
+  <button data-tab="funding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6c6 0 6 6 12 6h6"/><path d="M3 18c6 0 6-6 12-6"/><path d="M3 12h4"/></svg>Funding</button>
+  <button data-tab="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Services</button>
+  <button data-tab="contracts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Contracts</button>
+</nav>
+<button class="fab" id="fab" aria-label="Ask AI"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Ask AI</button>
+<section class="sheet" id="sheet" hidden aria-label="Ask AI">
+  <div class="sh-top"><div class="grow"><div style="font-weight:600">Ask AI</div><div class="sub" style="font-size:12px">Prototype: answers are pre-written from sample data</div></div><button class="x" id="close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="chat" id="chat"></div>
+  <form class="ask" id="askf"><input id="q" placeholder="Ask about funding, staff, services…" autocomplete="off" aria-label="Your question"><button aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button></form>
+</section>
+</div>
+<script>
+{
+// ---------- Sample data (invented, for demo only) ----------
+const MONTHS_IN = 5, YEAR_FRAC = MONTHS_IN / 12; // July to November, FY 2025-26
+const FUNDERS = {
+  dss: { name: 'Dept of Social Services', short: 'DSS', color: '#8B6F4E' },
+  csd: { name: 'Community Services Directorate', short: 'CSD', color: '#5F8F68' },
+  hlth: { name: 'ACT Health', short: 'ACT Health', color: '#4A8A93' },
+  chn: { name: 'Capital Health Network', short: 'CHN', color: '#C29433' },
+  own: { name: 'Own funds and donations', short: 'Own funds', color: '#9A8F84' },
+  gap: { name: 'Unfunded gap', short: 'Unfunded gap', color: '#A84536' },
+};
+const COSTS = [
+  { id: 'sal', name: 'Salaries', color: '#2A6F66' },
+  { id: 'grp', name: 'Programmes', color: '#5F8F68' },
+  { id: 'trv', name: 'Travel', color: '#8B6F4E' },
+  { id: 'cli', name: 'Client costs', color: '#C29433' },
+  { id: 'ovh', name: 'Overheads', color: '#9A8F84' },
+  { id: 'uns', name: 'Unspent', color: '#D9CFC2' },
+];
+const SPLIT = { sal: .72, grp: .06, trv: .04, cli: .08, ovh: .10 };
+const SERVICES = [
+  { id: 'housing', name: 'Housing support', fund: { dss: 620000 }, spentRatio: .405, delivered: 118, target: 125, unit: 'clients supported', checkpoint: '31 Dec', fte: [6.0, 6.0], participants: 131 },
+  { id: 'family', name: 'Family support', fund: { csd: 540000 }, spentRatio: .425, delivered: 64, target: 60, unit: 'families', checkpoint: '31 Dec', fte: [5.0, 5.0], participants: 71 },
+  { id: 'youth', name: 'Youth outreach', fund: { csd: 380000, own: 75000 }, spentRatio: .455, delivered: 214, target: 180, unit: 'contacts', checkpoint: '31 Dec', fte: [3.0, 3.4], participants: 96 },
+  { id: 'aod', name: 'AOD counselling', fund: { hlth: 520000 }, spentRatio: .412, delivered: 702, target: 720, unit: 'sessions', checkpoint: '31 Dec', fte: [4.5, 4.5], participants: 88 },
+  { id: 'dv', name: 'Domestic violence support', fund: { dss: 300000, csd: 160000 }, spentRatio: .292, delivered: 34, target: 48, unit: 'clients', checkpoint: '31 Dec', fte: [4.0, 2.6], participants: 37, clawback: true },
+  { id: 'mh', name: 'Mental health wellbeing', fund: { chn: 410000 }, spentRatio: .386, delivered: 410, target: 430, unit: 'sessions', checkpoint: '31 Mar', fte: [3.5, 3.0], participants: 74 },
+  { id: 'fin', name: 'Financial counselling', fund: { dss: 210000 }, spentRatio: .42, delivered: 152, target: 150, unit: 'clients', checkpoint: '31 Dec', fte: [2.0, 2.0], participants: 152 },
+  { id: 'er', name: 'Emergency relief', fund: { own: 60000, chn: 40000 }, spentRatio: .47, delivered: 389, target: 350, unit: 'households', checkpoint: '30 Jun', fte: [0.8, 0.8], participants: 389 },
+];
+const CONTRACTS = [
+  { svc: 'Mental health wellbeing', funder: 'CHN', ends: '31 Mar 2026', months: 4, status: 'Renewal submitted', tone: 'amber' },
+  { svc: 'Housing support', funder: 'DSS', ends: '30 Jun 2026', months: 7, status: 'Renewal not started', tone: 'terra' },
+  { svc: 'Domestic violence support', funder: 'DSS', ends: '30 Jun 2026', months: 7, status: 'Unspent funds returned', tone: 'terra' },
+  { svc: 'Financial counselling', funder: 'DSS', ends: '30 Jun 2026', months: 7, status: 'Renewal in progress', tone: 'amber' },
+  { svc: 'Family support', funder: 'CSD', ends: '30 Jun 2027', months: 19, status: 'Current', tone: 'stone' },
+  { svc: 'Youth outreach', funder: 'CSD', ends: '30 Jun 2027', months: 19, status: 'Current', tone: 'stone' },
+  { svc: 'AOD counselling', funder: 'ACT Health', ends: '30 Jun 2027', months: 19, status: 'Current', tone: 'stone' },
+];
+
+// ---------- Helpers ----------
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = (n) => { const a = Math.abs(n); const s = a >= 1e6 ? (a / 1e6).toFixed(2) + 'm' : a >= 10000 ? Math.round(a / 1000) + 'k' : Math.round(a).toLocaleString('en-AU'); return (n < 0 ? '-$' : '$') + s; };
+const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+const svcById = Object.fromEntries(SERVICES.map((s) => [s.id, s]));
+
+function svcMoney(s) {
+  const income = sum(s.fund);
+  const spentYtd = income * s.spentRatio;
+  const receivedYtd = income * YEAR_FRAC;
+  const forecastCost = spentYtd / YEAR_FRAC;
+  const yearEnd = income - forecastCost; // + under budget, - over budget
+  const pace = s.delivered / s.target;
+  return { income, spentYtd, receivedYtd, forecastCost, yearEnd, pace };
+}
+function deliveryText(s) {
+  const d = s.delivered - s.target;
+  return d >= 0 ? `${d} ahead at ${s.checkpoint} checkpoint` : `${-d} behind at ${s.checkpoint} checkpoint`;
+}
+function yearEndText(m) {
+  return m.yearEnd >= 0 ? `${money(m.yearEnd)} under budget` : `${money(-m.yearEnd)} over budget`;
+}
+// Colour only when money and delivery together signal a problem (surplus is not automatically good)
+function tone(s, m) {
+  if (m.yearEnd < -0.05 * m.income) return 'terra';
+  if (m.yearEnd > 0.1 * m.income && m.pace < .9) return 'terra';
+  if (m.pace < .95 || Math.abs(m.yearEnd) > .05 * m.income) return 'amber';
+  return 'sage';
+}
+const toneLabel = { terra: 'Needs attention', amber: 'Watch', sage: 'On track' };
+
+// ---------- Flows for the sankey ----------
+function flows(view) {
+  const inLinks = [], outLinks = [];
+  for (const s of SERVICES) {
+    const m = svcMoney(s);
+    const k = view === 'budget' ? 1 : view === 'actual' ? YEAR_FRAC : 1;
+    for (const f in s.fund) inLinks.push({ from: f, to: s.id, v: s.fund[f] * k });
+    const cost = view === 'budget' ? m.income : view === 'actual' ? m.spentYtd : m.forecastCost;
+    const avail = m.income * k;
+    for (const c in SPLIT) outLinks.push({ from: s.id, to: c, v: cost * SPLIT[c] });
+    if (avail > cost) outLinks.push({ from: s.id, to: 'uns', v: avail - cost });
+    if (cost > avail) inLinks.push({ from: 'gap', to: s.id, v: cost - avail });
+  }
+  return { inLinks, outLinks };
+}
+
+// Two-column sankey drawn at real pixel width
+function drawSankey(el, left, right, links, onNode) {
+  const W = el.clientWidth || 340, labelW = Math.min(118, W * 0.34), bar = 8, gap = 30, pad = 6;
+  const tot = (side, id) => links.filter((l) => l[side] === id).reduce((a, l) => a + l.v, 0);
+  const L = left.map((n) => ({ ...n, v: tot('from', n.id) })).filter((n) => n.v > 0);
+  const R = right.map((n) => ({ ...n, v: tot('to', n.id) })).filter((n) => n.v > 0);
+  const total = L.reduce((a, n) => a + n.v, 0);
+  const flowH = Math.max(260, Math.max(L.length, R.length) * 34);
+  const H = flowH + gap * Math.max(L.length, R.length) + pad * 2;
+  const k = (flowH) / total;
+  const place = (nodes) => { const used = nodes.reduce((a, n) => a + n.v * k, 0); const g = (H - pad * 2 - used) / Math.max(1, nodes.length - 1); let y = pad; for (const n of nodes) { n.y = y; n.h = Math.max(2, n.v * k); y += n.h + (nodes.length > 1 ? g : 0); n.off = 0; } };
+  place(L); place(R);
+  const xl = labelW, xr = W - labelW - bar;
+  const byL = Object.fromEntries(L.map((n) => [n.id, n])), byR = Object.fromEntries(R.map((n) => [n.id, n]));
+  let paths = '';
+  for (const l of links) {
+    const a = byL[l.from], b = byR[l.to]; if (!a || !b || l.v <= 0) continue;
+    const h = l.v * k, y0 = a.y + a.off, y1 = b.y + b.off; a.off += h; b.off += h;
+    const x0 = xl + bar, x1 = xr, mx = (x0 + x1) / 2;
+    const col = (a.color || '#999');
+    paths += `<path d="M${x0},${y0}C${mx},${y0} ${mx},${y1} ${x1},${y1}L${x1},${y1 + h}C${mx},${y1 + h} ${mx},${y0 + h} ${x0},${y0 + h}Z" fill="${col}" fill-opacity="${a.id === 'gap' ? .75 : .32}"><title>${esc(a.label)} to ${esc(b.label)}: ${money(l.v)}</title></path>`;
+  }
+  const lbl = (n, x, anchor) => {
+    const cy = n.y + n.h / 2;
+    return `<text x="${x}" y="${cy - 2}" text-anchor="${anchor}" font-size="12.5" font-weight="600" fill="#3B2E22">${esc(n.label)}</text><text x="${x}" y="${cy + 13}" text-anchor="${anchor}" font-size="12" fill="#7A6B5C">${money(n.v)}</text>`;
+  };
+  let nodes = '';
+  for (const n of L) nodes += `<g class="${n.tap ? 'link' : ''}" data-node="${n.id}"><rect x="${xl}" y="${n.y}" width="${bar}" height="${n.h}" rx="2" fill="${n.color}"/>${lbl(n, xl - 6, 'end')}${n.tap ? `<rect x="0" y="${n.y - 10}" width="${xl + bar}" height="${n.h + 20}" fill="transparent"/>` : ''}</g>`;
+  for (const n of R) nodes += `<g class="${n.tap ? 'link' : ''}" data-node="${n.id}"><rect x="${xr}" y="${n.y}" width="${bar}" height="${n.h}" rx="2" fill="${n.color}"/>${lbl(n, xr + bar + 6, 'start')}${n.tap ? `<rect x="${xr}" y="${n.y - 10}" width="${W - xr}" height="${n.h + 20}" fill="transparent"/>` : ''}</g>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Funding flow chart">${paths}${nodes}</svg>`;
+  el.querySelectorAll('g.link').forEach((g) => g.addEventListener('click', () => onNode(g.dataset.node)));
+}
+
+// ---------- State and screens ----------
+const st = { view: 'actual', half: 'in', table: false };
+let installEvt = null;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; if (route().tab === 'overview') render(); });
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+
+function route() {
+  const h = location.hash.slice(1) || 'overview';
+  if (h.startsWith('service-')) return { tab: 'services', svc: h.slice(8) };
+  return { tab: ['overview', 'funding', 'services', 'contracts'].includes(h) ? h : 'overview' };
+}
+const go = (h) => { location.hash = h; };
+
+function viewSwitch() {
+  const opts = [['budget', 'Budget'], ['actual', 'Actual YTD'], ['forecast', 'Year-end']];
+  return `<div class="seg" role="group" aria-label="Figures">${opts.map(([id, l]) => `<button data-view="${id}" class="${st.view === id ? 'on' : ''}" aria-pressed="${st.view === id}">${l}</button>`).join('')}</div>`;
+}
+
+function overview() {
+  const all = SERVICES.map((s) => ({ s, m: svcMoney(s) }));
+  const income = all.reduce((a, x) => a + x.m.income, 0);
+  const spent = all.reduce((a, x) => a + x.m.spentYtd, 0);
+  const onPace = all.filter((x) => x.m.pace >= .95).length;
+  const youth = all.find((x) => x.s.id === 'youth'), dv = all.find((x) => x.s.id === 'dv');
+  const vacant = SERVICES.reduce((a, s) => a + Math.max(0, s.fte[0] - s.fte[1]), 0);
+  const ownTotal = SERVICES.reduce((a, s) => a + (s.fund.own || 0), 0);
+  const alerts = [
+    { t: 'DV support: underspent and behind', d: `${yearEndText(dv.m)} by June, ${deliveryText(dv.s)}. 1.4 FTE vacant. DSS takes back unspent funds.`, c: 'var(--terra)', go: 'service-dv' },
+    { t: 'Youth outreach: costs above its funding', d: `${money(ownTotal - 60000)} of own funds already committed, and still ${money(-youth.m.yearEnd)} over by June.`, c: 'var(--terra)', go: 'service-youth' },
+    { t: 'Housing support contract ends 30 Jun', d: 'DSS renewal not started. 7 months to go.', c: 'var(--amber)', go: 'contracts' },
+    { t: `${vacant.toFixed(1)} FTE vacant across 2 services`, d: 'Domestic violence support and mental health wellbeing.', c: 'var(--amber)', go: 'services' },
+  ];
+  return `
+  ${!standalone() && installEvt ? `<button class="install" data-install><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span><b>Install app</b><br><span style="font-size:13px;opacity:.9">Opens full screen from your home screen</span></span></button>` : ''}
+  <div class="top"><img src="icon-192.png" alt=""><div class="t">Manaaki Central</div><span class="role">Finance</span></div>
+  <div class="sub">Sample organisation · FY 2025-26 · ${MONTHS_IN} of 12 months</div>
+  <h1>Morning, Sam</h1>
+  <div class="card" style="margin-top:14px">
+    <div class="sub">Spent year to date</div>
+    <div class="big">${money(spent)} <span style="font-size:15px;font-weight:500;color:var(--muted)">of ${money(income)}</span></div>
+    <div class="bar" aria-hidden="true"><i style="width:${(spent / income * 100).toFixed(1)}%"></i><b style="left:${(YEAR_FRAC * 100).toFixed(1)}%"></b></div>
+    <div class="row" style="margin-top:8px;font-size:13px"><span class="grow">${Math.round(spent / income * 100)}% spent · year is ${Math.round(YEAR_FRAC * 100)}% through</span></div>
+    <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px"><b>${onPace} of ${SERVICES.length}</b> services on pace for delivery</div>
+  </div>
+  <h2>Needs your attention</h2>
+  <div class="stack">${alerts.map((a) => `<button class="alert" data-go="${a.go}"><span class="dot" style="background:${a.c}"></span><span class="grow"><span class="tt">${esc(a.t)}</span><br><span class="dd">${esc(a.d)}</span></span></button>`).join('')}</div>
+  <h2>Where the money goes</h2>
+  <button class="svc" data-go="funding"><span class="row"><span class="grow"><span class="nm">Funding flow</span><br><span class="sub">Funders to services to costs</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A6B5C" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button>
+  <p class="note">All names and figures are made up, for demonstration only.</p>`;
+}
+
+function funding() {
+  const { inLinks, outLinks } = flows(st.view);
+  const svcNodes = SERVICES.map((s) => ({ id: s.id, label: s.name.replace('Domestic violence support', 'DV support').replace('Mental health wellbeing', 'Mental health').replace('Financial counselling', 'Fin. counselling'), color: '#3D5A4F', tap: true }));
+  const gapUsed = inLinks.some((l) => l.from === 'gap');
+  const youth = svcMoney(svcById.youth);
+  return `
+  <h1>Funding flow</h1>
+  <div class="sub" style="margin-bottom:12px">Where each funder's money goes, and what it pays for. Tap a service for detail.</div>
+  ${viewSwitch()}
+  <div class="seg" role="group" aria-label="Part of flow" style="margin-top:8px">
+    <button data-half="in" class="${st.half === 'in' ? 'on' : ''}">Funders → services</button>
+    <button data-half="out" class="${st.half === 'out' ? 'on' : ''}">Services → costs</button>
+  </div>
+  <div class="fig" id="fig" data-svcnodes='${esc(JSON.stringify(svcNodes))}'></div>
+  ${st.half === 'in' ? `<div class="callout" style="margin-top:12px"><b>Cross-subsidy:</b> Youth outreach costs more than CSD funds. ${money(75000)} of own funds is already in its budget${gapUsed ? `, and the red ribbon shows a further ${money(-youth.yearEnd)} gap by June` : ''}.</div>` : `<div class="note" style="margin-top:8px">Overheads are split by each service's share of salaries (FTE × cost per person). Salaries are 72% of each service's costs in this sample.</div>`}
+  <div class="row" style="margin-top:14px"><span class="grow sub">${st.table ? 'Showing the table' : 'Prefer numbers?'}</span><button class="tbtn" data-table>${st.table ? 'Hide table' : 'Show as a table'}</button></div>
+  ${st.table ? tableHtml(st.half === 'in' ? inLinks : outLinks) : ''}`;
+}
+function tableHtml(links) {
+  const name = (id) => (FUNDERS[id] && FUNDERS[id].short) || (svcById[id] && svcById[id].name) || (COSTS.find((c) => c.id === id) || {}).name || id;
+  const rows = links.filter((l) => l.v > 0).sort((a, b) => b.v - a.v);
+  return `<div class="card" style="margin-top:10px;padding:6px 10px"><table><thead><tr><th>From</th><th>To</th><th class="n">Amount</th></tr></thead><tbody>${rows.map((l) => `<tr><td>${esc(name(l.from))}</td><td>${esc(name(l.to))}</td><td class="n">${money(l.v)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function drawFunding() {
+  const el = document.getElementById('fig'); if (!el) return;
+  const svcNodes = JSON.parse(el.dataset.svcnodes);
+  const { inLinks, outLinks } = flows(st.view);
+  const open = (id) => go('service-' + id);
+  if (st.half === 'in') {
+    const fn = Object.entries(FUNDERS).map(([id, f]) => ({ id, label: f.short, color: f.color }));
+    drawSankey(el, fn, svcNodes, inLinks, open);
+  } else {
+    const cn = COSTS.map((c) => ({ id: c.id, label: c.name, color: c.color }));
+    drawSankey(el, svcNodes, cn, outLinks, open);
+  }
+}
+
+function services() {
+  return `<h1>Services</h1><div class="sub" style="margin-bottom:12px">Money is always shown with delivery next to it.</div>
+  <div class="stack">${SERVICES.map((s) => { const m = svcMoney(s), t = tone(s, m); return `
+    <button class="svc" data-go="service-${s.id}">
+      <span class="row"><span class="nm grow">${esc(s.name)}</span><span class="badge b-${t}">${toneLabel[t]}</span></span>
+      <span class="sub" style="display:block;margin-top:4px">${yearEndText(m)} by June · ${deliveryText(s)}</span>
+      <span class="sub" style="display:block">${Object.keys(s.fund).map((f) => FUNDERS[f].short).join(' + ')} · ${s.fte[1].toFixed(1)} of ${s.fte[0].toFixed(1)} FTE</span>
+    </button>`; }).join('')}</div>`;
+}
+
+function serviceDetail(id) {
+  const s = svcById[id]; if (!s) return services();
+  const m = svcMoney(s), t = tone(s, m);
+  const vac = s.fte[0] - s.fte[1];
+  const cpp = m.spentYtd / s.participants;
+  const months = 7;
+  const afford = vac > 0 ? `${vac.toFixed(1)} FTE is funded but vacant. Filling it to June costs about ${money(vac * 95000 * months / 12)}; ${money(Math.max(0, m.yearEnd))} is forecast unspent.` : m.yearEnd < 0 ? `Costs are running above funding. Adding staff would need another funding source.` : `Fully staffed. ${money(Math.max(0, m.yearEnd))} forecast unspent.`;
+  return `<button class="back" data-go="services"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Services</button>
+  <div class="row"><h1 class="grow">${esc(s.name)}</h1><span class="badge b-${t}">${toneLabel[t]}</span></div>
+  <div class="sub">Funded by ${Object.keys(s.fund).map((f) => `${FUNDERS[f].name} (${money(s.fund[f])})`).join(', ')}</div>
+  <div class="card" style="margin-top:14px">
+    <div class="sub">Year-end forecast</div>
+    <div class="big">${yearEndText(m)}</div>
+    <div style="font-size:14px;margin-top:6px">Delivery: <b>${s.delivered} of ${s.target}</b> ${esc(s.unit)} · ${deliveryText(s)}</div>
+    <div class="bar" aria-hidden="true"><i style="width:${Math.min(100, s.delivered / s.target * 100).toFixed(1)}%"></i></div>
+  </div>
+  <div class="kv" style="margin-top:8px">
+    <div class="card"><div class="v">${money(m.spentYtd)}</div><div class="l">Spent YTD of ${money(m.income)}</div></div>
+    <div class="card"><div class="v">${s.fte[1].toFixed(1)} / ${s.fte[0].toFixed(1)}</div><div class="l">FTE employed / funded</div></div>
+    <div class="card"><div class="v">${money(cpp)}</div><div class="l">Cost per participant YTD</div></div>
+    <div class="card greyed"><div class="v">-</div><div class="l">Cost per outcome (when assessments are live)</div></div>
+  </div>
+  <h2>Can we afford more staff?</h2>
+  <div class="card" style="font-size:14px">${esc(afford)}</div>
+  ${s.clawback ? `<div class="callout" style="margin-top:8px">This contract returns unspent funds to the funder at 30 June.</div>` : ''}
+  <h2>What it pays for (year to date)</h2>
+  <div class="card" style="padding:6px 10px"><table><tbody>${COSTS.filter((c) => c.id !== 'uns').map((c) => `<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${c.color};margin-right:8px"></span>${c.name}</td><td class="n">${money(m.spentYtd * SPLIT[c.id])}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">Figures are invented for demonstration.</p>`;
+}
+
+function contracts() {
+  return `<h1>Contracts</h1><div class="sub" style="margin-bottom:12px">Ending soonest first.</div>
+  <div class="stack">${CONTRACTS.map((c) => `<div class="card"><div class="row"><span class="grow" style="font-weight:600">${esc(c.svc)}</span><span class="badge b-${c.tone}">${esc(c.status)}</span></div><div class="sub" style="margin-top:4px">${esc(c.funder)} · ends ${esc(c.ends)} · ${c.months} months left</div></div>`).join('')}</div>
+  <p class="note">Contract dates would come from Monday.com once connected.</p>`;
+}
+
+
+// ---------- Ask AI (canned answers computed from the sample data) ----------
+const QA = [
+  { q: 'Which services will underspend by June?', k: ['underspend', 'under', 'surplus', 'unspent'], a: () => {
+      const rows = SERVICES.map((s) => ({ s, m: svcMoney(s) })).sort((a, b) => b.m.yearEnd - a.m.yearEnd);
+      const max = Math.max(...rows.map((r) => Math.abs(r.m.yearEnd)));
+      const bars = rows.map((r) => { const w = Math.abs(r.m.yearEnd) / max * 50; const pos = r.m.yearEnd >= 0; return `<div class="hb"><span>${esc(r.s.name.replace('Domestic violence support', 'DV support').replace('Mental health wellbeing', 'Mental health').replace('Financial counselling', 'Fin. counselling'))}</span><span class="tr"><b></b><i style="${pos ? 'left:50%' : 'right:50%'};width:${w.toFixed(1)}%;background:${pos ? '#C29433' : '#A84536'}"></i></span><span style="text-align:right">${money(r.m.yearEnd)}</span></div>`; }).join('');
+      const dv = svcMoney(svcById.dv);
+      return `<p><b>Domestic violence support</b> is the big one: about <b>${money(dv.yearEnd)}</b> unspent by June, and it's 14 clients behind. DSS takes unspent funds back, so this is money at risk, not a saving.</p>${bars}<p style="margin-top:8px">Right of the line is under budget, left is over.</p>`; } },
+  { q: 'Can we afford to fill the DV vacancy?', k: ['afford', 'vacan', 'hire', 'staff', 'fte'], a: () => {
+      const m = svcMoney(svcById.dv), cost = 1.4 * 95000 * 7 / 12;
+      return `<p><b>Yes.</b> Filling 1.4 FTE from January costs about <b>${money(cost)}</b> to June. The service is forecast <b>${money(m.yearEnd)}</b> under budget, so it would still finish about <b>${money(m.yearEnd - cost)}</b> under.</p>
+      <div class="card" style="padding:4px 10px"><table><tbody><tr><td>Forecast unspent</td><td class="n">${money(m.yearEnd)}</td></tr><tr><td>1.4 FTE × $95k × 7/12</td><td class="n">-${money(cost)}</td></tr><tr><td><b>Left over</b></td><td class="n"><b>${money(m.yearEnd - cost)}</b></td></tr></tbody></table></div>
+      <p style="margin-top:8px">It would also help close the gap of 14 clients before the December checkpoint is reviewed.</p>`; } },
+  { q: 'How much of our own money are we putting in?', k: ['own', 'subsid', 'donation', 'reserve', 'gap'], a: () => {
+      const y = svcMoney(svcById.youth);
+      return `<p>We've budgeted <b>$135k</b> of own funds this year, and Youth outreach looks like needing about <b>${money(-y.yearEnd)}</b> more.</p>
+      <div class="card" style="padding:4px 10px"><table><thead><tr><th>Service</th><th class="n">Budgeted</th><th class="n">Extra by June</th></tr></thead><tbody><tr><td>Youth outreach</td><td class="n">$75k</td><td class="n">${money(-y.yearEnd)}</td></tr><tr><td>Emergency relief</td><td class="n">$60k</td><td class="n">-</td></tr><tr><td><b>Total</b></td><td class="n"><b>$135k</b></td><td class="n"><b>${money(-y.yearEnd)}</b></td></tr></tbody></table></div>
+      <p style="margin-top:8px">Youth outreach is 34 contacts ahead of target, so the extra cost is buying extra delivery. That's a case to take to CSD.</p>`; } },
+  { q: 'Show cost per participant by service', k: ['cost per', 'participant', 'unit cost', 'per client'], a: () => {
+      const rows = SERVICES.map((s) => ({ s, v: svcMoney(s).spentYtd / s.participants })).sort((a, b) => b.v - a.v);
+      const max = rows[0].v;
+      return `<p>Year to date. Higher isn't worse: DV and AOD work is intensive by design.</p>${rows.map((r) => `<div class="hb"><span>${esc(r.s.name.replace('Domestic violence support', 'DV support').replace('Mental health wellbeing', 'Mental health').replace('Financial counselling', 'Fin. counselling'))}</span><span class="tr"><i style="left:0;width:${(r.v / max * 100).toFixed(1)}%;background:#2A6F66"></i></span><span style="text-align:right">${money(r.v)}</span></div>`).join('')}`; } },
+  { q: 'What should I raise at the board meeting?', k: ['board', 'raise', 'summary', 'brief', 'meeting'], a: () =>
+      `<p>Three things:</p><ul><li><b>DV support:</b> fill the 1.4 FTE vacancy now. It's affordable and protects about $138k the funders would otherwise take back.</li><li><b>Youth outreach:</b> it's over-delivering and over budget. Ask CSD for a variation rather than keep topping it up from reserves.</li><li><b>Housing support:</b> the DSS contract ends 30 June and renewal hasn't started. Name an owner this month.</li></ul>` },
+];
+const sheet = document.getElementById('sheet'), chat = document.getElementById('chat'), fab = document.getElementById('fab');
+function chipsHtml(skip) { return `<div class="chips">${QA.filter((x) => x.q !== skip).map((x) => `<button class="chip" data-q="${esc(x.q)}">${esc(x.q)}</button>`).join('')}</div>`; }
+function openAsk() {
+  sheet.hidden = false; fab.hidden = true;
+  if (!chat.children.length) chat.innerHTML = `<div class="ai"><p>Kia ora Sam. Ask me about funding, spending, staff or contracts. Try one of these:</p>${chipsHtml()}</div>`;
+}
+function closeAsk() { sheet.hidden = true; fab.hidden = false; }
+function ask(text) {
+  const t = text.trim(); if (!t) return;
+  const lower = t.toLowerCase();
+  const hit = QA.find((x) => x.q === t) || QA.find((x) => x.k.some((k) => lower.includes(k)));
+  chat.insertAdjacentHTML('beforeend', `<div class="me">${esc(t)}</div><div class="ai" id="typing"><span class="dots"><span></span><span></span><span></span></span></div>`);
+  chat.scrollTop = chat.scrollHeight;
+  setTimeout(() => {
+    const el = document.getElementById('typing'); if (!el) return; el.removeAttribute('id');
+    el.innerHTML = hit ? `${hit.a()}<div class="src">Based on Xero, Employment Hero and contract data (sample figures)</div><div style="margin-top:10px">${chipsHtml(hit.q)}</div>`
+      : `<p>In this prototype I can only answer a few set questions. Try one of these:</p>${chipsHtml()}`;
+    chat.scrollTop = el.offsetTop - 8;
+  }, 900);
+}
+fab.addEventListener('click', openAsk);
+document.getElementById('close').addEventListener('click', closeAsk);
+chat.addEventListener('click', (e) => { const c = e.target.closest('[data-q]'); if (c) ask(c.dataset.q); });
+document.getElementById('askf').addEventListener('submit', (e) => { e.preventDefault(); const q = document.getElementById('q'); ask(q.value); q.value = ''; });
+
+const main = document.getElementById('main');
+function render() {
+  const r = route();
+  const y = main.scrollTop;
+  main.innerHTML = r.svc ? serviceDetail(r.svc) : r.tab === 'funding' ? funding() : r.tab === 'services' ? services() : r.tab === 'contracts' ? contracts() : overview();
+  document.querySelectorAll('nav.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === r.tab));
+  if (r.tab === 'funding') { drawFunding(); main.scrollTop = y; }
+}
+let lastHash = null;
+addEventListener('hashchange', () => { render(); main.scrollTop = 0; });
+document.querySelector('nav.tabs').addEventListener('click', (e) => { const b = e.target.closest('button[data-tab]'); if (b) go(b.dataset.tab); });
+main.addEventListener('click', async (e) => {
+  const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
+  const v = e.target.closest('[data-view]'); if (v) { st.view = v.dataset.view; render(); return; }
+  const h = e.target.closest('[data-half]'); if (h) { st.half = h.dataset.half; render(); return; }
+  if (e.target.closest('[data-table]')) { st.table = !st.table; render(); return; }
+  if (e.target.closest('[data-install]') && installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch (_) {} installEvt = null; render(); }
+});
+const ro = new ResizeObserver(() => { if (route().tab === 'funding') drawFunding(); });
+ro.observe(main);
+render();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
